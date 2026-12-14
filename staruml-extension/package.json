@@ -1,0 +1,17 @@
+{
+  "name": "ppbarzin.knowhere",
+  "title": "Knowhere",
+  "description": "Knowhere modelling language for AI and agentic system architectures (UML profile, toolbox, property editing, validation) - alpha.",
+  "version": "0.3.0",
+  "author": {
+    "name": "Pierre-Philippe Barzin"
+  },
+  "license": "MIT",
+  "engines": {
+    "staruml": ">=7.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build-profile": "node tools/build-profile.js"
+  }
+}

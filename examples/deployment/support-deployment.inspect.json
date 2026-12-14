@@ -1,0 +1,468 @@
+{
+  "profile": {
+    "name": "Knowhere",
+    "id": "Dwh/s5kkDFUG0rej7OVM",
+    "stereotypes": 18
+  },
+  "counts": {
+    "elements": 13,
+    "relations": 8,
+    "interactions": 0,
+    "workflows": 0,
+    "stateMachines": 0,
+    "deployments": 3,
+    "errors": 0,
+    "warnings": 0
+  },
+  "elements": [
+    {
+      "concept": "agent",
+      "stereotype": "Agent",
+      "umlType": "UMLComponent",
+      "name": "SupportAgent",
+      "id": "AAAAAAGhFl6kx0T0ZR0=",
+      "owner": {
+        "name": "KnowhereAcceptance",
+        "id": "AAAAAAGhFl6knkSEm2I=",
+        "concept": null,
+        "umlType": "UMLPackage"
+      },
+      "properties": {
+        "mission": "Answer customer support requests using product documentation and CRM data, and decide when to escalate.",
+        "creativity": "low"
+      }
+    },
+    {
+      "concept": "data-store",
+      "stereotype": "DataStore",
+      "umlType": "UMLComponent",
+      "name": "SupportStore",
+      "id": "AAAAAAGhFl6lK0YNtX4=",
+      "owner": {
+        "name": "KnowhereAcceptance",
+        "id": "AAAAAAGhFl6knkSEm2I=",
+        "concept": null,
+        "umlType": "UMLPackage"
+      },
+      "properties": {
+        "dataScope": "Conversation history and documentation embeddings."
+      }
+    },
+    {
+      "concept": "environment",
+      "stereotype": "Environment",
+      "umlType": "UMLPackage",
+      "name": "Production",
+      "id": "AAAAAAGhGyRoLKlMX40=",
+      "owner": {
+        "name": "KnowhereAcceptance",
+        "id": "AAAAAAGhFl6knkSEm2I=",
+        "concept": null,
+        "umlType": "UMLPackage"
+      },
+      "properties": {
+        "kind": "production"
+      }
+    },
+    {
+      "concept": "guardrail",
+      "stereotype": "Guardrail",
+      "umlType": "UMLComponent",
+      "name": "PIIFilter",
+      "id": "AAAAAAGhFl6lRkY6UcQ=",
+      "owner": {
+        "name": "KnowhereAcceptance",
+        "id": "AAAAAAGhFl6knkSEm2I=",
+        "concept": null,
+        "umlType": "UMLPackage"
+      },
+      "properties": {
+        "controlObjective": "Prevent personal data from being sent to services outside the organisation."
+      }
+    },
+    {
+      "concept": "human",
+      "stereotype": "Human",
+      "umlType": "UMLActor",
+      "name": "Customer",
+      "id": "AAAAAAGhFl6ktETKM+4=",
+      "owner": {
+        "name": "KnowhereAcceptance",
+        "id": "AAAAAAGhFl6knkSEm2I=",
+        "concept": null,
+        "umlType": "UMLPackage"
+      },
+      "properties": {}
+    },
+    {
+      "concept": "knowledge-base",
+      "stereotype": "KnowledgeBase",
+      "umlType": "UMLComponent",
+      "name": "ProductDocs",
+      "id": "AAAAAAGhFl6lF0XgCoI=",
+      "owner": {
+        "name": "KnowhereAcceptance",
+        "id": "AAAAAAGhFl6knkSEm2I=",
+        "concept": null,
+        "umlType": "UMLPackage"
+      },
+      "properties": {
+        "contentScope": "Official product documentation and support procedures."
+      }
+    },
+    {
+      "concept": "mcp-server",
+      "stereotype": "MCPServer",
+      "umlType": "UMLComponent",
+      "name": "CRMGateway",
+      "id": "AAAAAAGhFl6k9kWGE2o=",
+      "owner": {
+        "name": "KnowhereAcceptance",
+        "id": "AAAAAAGhFl6knkSEm2I=",
+        "concept": null,
+        "umlType": "UMLPackage"
+      },
+      "properties": {}
+    },
+    {
+      "concept": "memory",
+      "stereotype": "Memory",
+      "umlType": "UMLComponent",
+      "name": "ConversationMemory",
+      "id": "AAAAAAGhFl6lBkWwxF4=",
+      "owner": {
+        "name": "KnowhereAcceptance",
+        "id": "AAAAAAGhFl6knkSEm2I=",
+        "concept": null,
+        "umlType": "UMLPackage"
+      },
+      "properties": {
+        "scope": "session",
+        "persistence": "persistent"
+      }
+    },
+    {
+      "concept": "model",
+      "stereotype": "Model",
+      "umlType": "UMLComponent",
+      "name": "ReasoningModel",
+      "id": "AAAAAAGhFl6k1kUmPCE=",
+      "owner": {
+        "name": "KnowhereAcceptance",
+        "id": "AAAAAAGhFl6knkSEm2I=",
+        "concept": null,
+        "umlType": "UMLPackage"
+      },
+      "properties": {
+        "capabilities": [
+          "text",
+          "reasoning",
+          "tool-calling"
+        ]
+      }
+    },
+    {
+      "concept": "policy",
+      "stereotype": "Policy",
+      "umlType": "UMLConstraint",
+      "name": "NoExternalPII",
+      "id": "AAAAAAGhFl6mIEbefcM=",
+      "owner": {
+        "name": "SupportAgent",
+        "id": "AAAAAAGhFl6kx0T0ZR0=",
+        "concept": "agent",
+        "umlType": "UMLComponent"
+      },
+      "properties": {
+        "specification": "Personal data MUST NOT be transmitted to a service outside the organisation.",
+        "category": "privacy",
+        "verification": "Review outbound calls of SupportAgent; test with synthetic personal data."
+      },
+      "scope": {
+        "source": "constrainedElements",
+        "elements": [
+          {
+            "name": "SupportAgent",
+            "id": "AAAAAAGhFl6kx0T0ZR0=",
+            "concept": "agent",
+            "umlType": "UMLComponent"
+          }
+        ]
+      }
+    },
+    {
+      "concept": "runtime",
+      "stereotype": "Runtime",
+      "umlType": "UMLNode",
+      "name": "AgentRuntime",
+      "id": "AAAAAAGhGyVcIKmvBxQ=",
+      "owner": {
+        "name": "Production",
+        "id": "AAAAAAGhGyRoLKlMX40=",
+        "concept": "environment",
+        "umlType": "UMLPackage"
+      },
+      "properties": {},
+      "environment": {
+        "name": "Production",
+        "id": "AAAAAAGhGyRoLKlMX40=",
+        "concept": "environment",
+        "umlType": "UMLPackage"
+      }
+    },
+    {
+      "concept": "runtime",
+      "stereotype": "Runtime",
+      "umlType": "UMLNode",
+      "name": "IntegrationRuntime",
+      "id": "AAAAAAGhGyWJWqnc5N0=",
+      "owner": {
+        "name": "Production",
+        "id": "AAAAAAGhGyRoLKlMX40=",
+        "concept": "environment",
+        "umlType": "UMLPackage"
+      },
+      "properties": {},
+      "environment": {
+        "name": "Production",
+        "id": "AAAAAAGhGyRoLKlMX40=",
+        "concept": "environment",
+        "umlType": "UMLPackage"
+      }
+    },
+    {
+      "concept": "tool",
+      "stereotype": "Tool",
+      "umlType": "UMLInterface",
+      "name": "CRMLookup",
+      "id": "AAAAAAGhFl6k5kVZWK0=",
+      "owner": {
+        "name": "KnowhereAcceptance",
+        "id": "AAAAAAGhFl6knkSEm2I=",
+        "concept": null,
+        "umlType": "UMLPackage"
+      },
+      "properties": {
+        "capability": "Look up customer records and order history in the CRM."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "kind": "enforces",
+      "umlType": "UMLDependency",
+      "stereotype": "enforces",
+      "source": {
+        "name": "PIIFilter",
+        "id": "AAAAAAGhFl6lRkY6UcQ=",
+        "concept": "guardrail",
+        "umlType": "UMLComponent"
+      },
+      "target": {
+        "name": "NoExternalPII",
+        "id": "AAAAAAGhFl6mIEbefcM=",
+        "concept": "policy",
+        "umlType": "UMLConstraint"
+      },
+      "id": "AAAAAAGhFl6mVkbuaSA="
+    },
+    {
+      "kind": "provides-tool",
+      "umlType": "UMLInterfaceRealization",
+      "stereotype": null,
+      "source": {
+        "name": "CRMGateway",
+        "id": "AAAAAAGhFl6k9kWGE2o=",
+        "concept": "mcp-server",
+        "umlType": "UMLComponent"
+      },
+      "target": {
+        "name": "CRMLookup",
+        "id": "AAAAAAGhFl6k5kVZWK0=",
+        "concept": "tool",
+        "umlType": "UMLInterface"
+      },
+      "id": "AAAAAAGhFl6lcEZnfUE="
+    },
+    {
+      "kind": "requires-tool",
+      "umlType": "UMLDependency",
+      "stereotype": null,
+      "source": {
+        "name": "SupportAgent",
+        "id": "AAAAAAGhFl6kx0T0ZR0=",
+        "concept": "agent",
+        "umlType": "UMLComponent"
+      },
+      "target": {
+        "name": "CRMLookup",
+        "id": "AAAAAAGhFl6k5kVZWK0=",
+        "concept": "tool",
+        "umlType": "UMLInterface"
+      },
+      "id": "AAAAAAGhFl6ljEZ4N3E="
+    },
+    {
+      "kind": "uses",
+      "umlType": "UMLDependency",
+      "stereotype": "uses",
+      "source": {
+        "name": "ConversationMemory",
+        "id": "AAAAAAGhFl6lBkWwxF4=",
+        "concept": "memory",
+        "umlType": "UMLComponent"
+      },
+      "target": {
+        "name": "SupportStore",
+        "id": "AAAAAAGhFl6lK0YNtX4=",
+        "concept": "data-store",
+        "umlType": "UMLComponent"
+      },
+      "id": "AAAAAAGhFl6l6Ua8PHQ="
+    },
+    {
+      "kind": "uses",
+      "umlType": "UMLDependency",
+      "stereotype": "uses",
+      "source": {
+        "name": "ProductDocs",
+        "id": "AAAAAAGhFl6lF0XgCoI=",
+        "concept": "knowledge-base",
+        "umlType": "UMLComponent"
+      },
+      "target": {
+        "name": "SupportStore",
+        "id": "AAAAAAGhFl6lK0YNtX4=",
+        "concept": "data-store",
+        "umlType": "UMLComponent"
+      },
+      "id": "AAAAAAGhFl6mAkbN18s="
+    },
+    {
+      "kind": "uses",
+      "umlType": "UMLDependency",
+      "stereotype": "uses",
+      "source": {
+        "name": "SupportAgent",
+        "id": "AAAAAAGhFl6kx0T0ZR0=",
+        "concept": "agent",
+        "umlType": "UMLComponent"
+      },
+      "target": {
+        "name": "ConversationMemory",
+        "id": "AAAAAAGhFl6lBkWwxF4=",
+        "concept": "memory",
+        "umlType": "UMLComponent"
+      },
+      "id": "AAAAAAGhFl6lvEaaizo="
+    },
+    {
+      "kind": "uses",
+      "umlType": "UMLDependency",
+      "stereotype": "uses",
+      "source": {
+        "name": "SupportAgent",
+        "id": "AAAAAAGhFl6kx0T0ZR0=",
+        "concept": "agent",
+        "umlType": "UMLComponent"
+      },
+      "target": {
+        "name": "ProductDocs",
+        "id": "AAAAAAGhFl6lF0XgCoI=",
+        "concept": "knowledge-base",
+        "umlType": "UMLComponent"
+      },
+      "id": "AAAAAAGhFl6l00arUfA="
+    },
+    {
+      "kind": "uses",
+      "umlType": "UMLDependency",
+      "stereotype": "uses",
+      "source": {
+        "name": "SupportAgent",
+        "id": "AAAAAAGhFl6kx0T0ZR0=",
+        "concept": "agent",
+        "umlType": "UMLComponent"
+      },
+      "target": {
+        "name": "ReasoningModel",
+        "id": "AAAAAAGhFl6k1kUmPCE=",
+        "concept": "model",
+        "umlType": "UMLComponent"
+      },
+      "id": "AAAAAAGhFl6lpkaJUX4="
+    }
+  ],
+  "interactions": [],
+  "workflows": [],
+  "stateMachines": [],
+  "deployments": [
+    {
+      "level": "type",
+      "element": {
+        "name": "CRMGateway",
+        "id": "AAAAAAGhFl6k9kWGE2o=",
+        "concept": "mcp-server",
+        "umlType": "UMLComponent"
+      },
+      "runtime": {
+        "name": "IntegrationRuntime",
+        "id": "AAAAAAGhGyWJWqnc5N0=",
+        "concept": "runtime",
+        "umlType": "UMLNode"
+      },
+      "environment": {
+        "name": "Production",
+        "id": "AAAAAAGhGyRoLKlMX40=",
+        "concept": "environment",
+        "umlType": "UMLPackage"
+      },
+      "id": "AAAAAAGhGydyx6qtBEg="
+    },
+    {
+      "level": "type",
+      "element": {
+        "name": "PIIFilter",
+        "id": "AAAAAAGhFl6lRkY6UcQ=",
+        "concept": "guardrail",
+        "umlType": "UMLComponent"
+      },
+      "runtime": {
+        "name": "AgentRuntime",
+        "id": "AAAAAAGhGyVcIKmvBxQ=",
+        "concept": "runtime",
+        "umlType": "UMLNode"
+      },
+      "environment": {
+        "name": "Production",
+        "id": "AAAAAAGhGyRoLKlMX40=",
+        "concept": "environment",
+        "umlType": "UMLPackage"
+      },
+      "id": "AAAAAAGhGycnWKqXIXs="
+    },
+    {
+      "level": "type",
+      "element": {
+        "name": "SupportAgent",
+        "id": "AAAAAAGhFl6kx0T0ZR0=",
+        "concept": "agent",
+        "umlType": "UMLComponent"
+      },
+      "runtime": {
+        "name": "AgentRuntime",
+        "id": "AAAAAAGhGyVcIKmvBxQ=",
+        "concept": "runtime",
+        "umlType": "UMLNode"
+      },
+      "environment": {
+        "name": "Production",
+        "id": "AAAAAAGhGyRoLKlMX40=",
+        "concept": "environment",
+        "umlType": "UMLPackage"
+      },
+      "id": "AAAAAAGhGycN8aqGdVs="
+    }
+  ],
+  "validation": []
+}

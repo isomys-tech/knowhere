@@ -1,0 +1,540 @@
+{
+  "_type": "UMLProfile",
+  "_id": "Dwh/s5kkDFUG0rej7OVM",
+  "name": "Knowhere",
+  "documentation": "Knowhere UML profile. Generated from staruml-extension/lib/definitions.js; the canonical definition of Knowhere is /specs.",
+  "tags": [
+    {
+      "_type": "Tag",
+      "_id": "VA+cx9z5QF5lAk1PzGD1",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "languageVersion",
+      "kind": "string",
+      "value": "0.1.0-alpha"
+    }
+  ],
+  "ownedElements": [
+    {
+      "_type": "UMLMetaClass",
+      "_id": "UKRUJL9DQWvDKfn3tKqI",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "UMLActor"
+    },
+    {
+      "_type": "UMLMetaClass",
+      "_id": "l8HH1ygWodtCl0zhnTIw",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "UMLArtifact"
+    },
+    {
+      "_type": "UMLMetaClass",
+      "_id": "RDNnNnve3TTMTsmUDsTr",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "UMLComponent"
+    },
+    {
+      "_type": "UMLMetaClass",
+      "_id": "vMN6SpgwlXPHIxvCAfcB",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "UMLConstraint"
+    },
+    {
+      "_type": "UMLMetaClass",
+      "_id": "jJt+8gz69vC0S7/WE4nh",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "UMLDependency"
+    },
+    {
+      "_type": "UMLMetaClass",
+      "_id": "3Gvmpa/OXWoskhoFL21+",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "UMLInterface"
+    },
+    {
+      "_type": "UMLMetaClass",
+      "_id": "zDIqaJI5ucSyJF/iFfaV",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "UMLNode"
+    },
+    {
+      "_type": "UMLMetaClass",
+      "_id": "P2SeR2aOOVnpxuHTt//R",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "UMLPackage"
+    },
+    {
+      "_type": "UMLStereotype",
+      "_id": "bCi8XWe4n/bolBYO4BzO",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "Agent",
+      "documentation": "Knowhere concept 'agent' (specs/20-composants/agent.md).",
+      "ownedElements": [
+        {
+          "_type": "UMLExtension",
+          "_id": "fgJvCrrx5LPuwKwUTeob",
+          "_parent": {
+            "$ref": "bCi8XWe4n/bolBYO4BzO"
+          },
+          "source": {
+            "$ref": "bCi8XWe4n/bolBYO4BzO"
+          },
+          "target": {
+            "$ref": "RDNnNnve3TTMTsmUDsTr"
+          }
+        }
+      ]
+    },
+    {
+      "_type": "UMLStereotype",
+      "_id": "ntTUWt0GGp1eXih4Bk4v",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "Model",
+      "documentation": "Knowhere concept 'model' (specs/20-composants/model.md).",
+      "ownedElements": [
+        {
+          "_type": "UMLExtension",
+          "_id": "t/gyGTBybVKDLOAStjj5",
+          "_parent": {
+            "$ref": "ntTUWt0GGp1eXih4Bk4v"
+          },
+          "source": {
+            "$ref": "ntTUWt0GGp1eXih4Bk4v"
+          },
+          "target": {
+            "$ref": "RDNnNnve3TTMTsmUDsTr"
+          }
+        }
+      ]
+    },
+    {
+      "_type": "UMLStereotype",
+      "_id": "4rMJqIyhPH0lmns8A93Y",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "Tool",
+      "documentation": "Knowhere concept 'tool' (specs/20-composants/tool.md).",
+      "ownedElements": [
+        {
+          "_type": "UMLExtension",
+          "_id": "l7wL7YcOIvmw7iqILVJM",
+          "_parent": {
+            "$ref": "4rMJqIyhPH0lmns8A93Y"
+          },
+          "source": {
+            "$ref": "4rMJqIyhPH0lmns8A93Y"
+          },
+          "target": {
+            "$ref": "3Gvmpa/OXWoskhoFL21+"
+          }
+        }
+      ]
+    },
+    {
+      "_type": "UMLStereotype",
+      "_id": "fZ+J17xBd+DI+i8oMmHL",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "Memory",
+      "documentation": "Knowhere concept 'memory' (specs/20-composants/memory.md).",
+      "ownedElements": [
+        {
+          "_type": "UMLExtension",
+          "_id": "JSMTdOW/17ls3cHfOVw7",
+          "_parent": {
+            "$ref": "fZ+J17xBd+DI+i8oMmHL"
+          },
+          "source": {
+            "$ref": "fZ+J17xBd+DI+i8oMmHL"
+          },
+          "target": {
+            "$ref": "RDNnNnve3TTMTsmUDsTr"
+          }
+        }
+      ]
+    },
+    {
+      "_type": "UMLStereotype",
+      "_id": "4XVVUFQOgjpIbKs410+0",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "KnowledgeBase",
+      "documentation": "Knowhere concept 'knowledge-base' (specs/20-composants/knowledge-base.md).",
+      "ownedElements": [
+        {
+          "_type": "UMLExtension",
+          "_id": "wh93Bt4nhamlrOeltgeD",
+          "_parent": {
+            "$ref": "4XVVUFQOgjpIbKs410+0"
+          },
+          "source": {
+            "$ref": "4XVVUFQOgjpIbKs410+0"
+          },
+          "target": {
+            "$ref": "RDNnNnve3TTMTsmUDsTr"
+          }
+        }
+      ]
+    },
+    {
+      "_type": "UMLStereotype",
+      "_id": "zlVSfdmpHXpi9tTvE56H",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "DataStore",
+      "documentation": "Knowhere concept 'data-store' (specs/20-composants/data-store.md).",
+      "ownedElements": [
+        {
+          "_type": "UMLExtension",
+          "_id": "79p4AagkOBO/yTdPC9Hz",
+          "_parent": {
+            "$ref": "zlVSfdmpHXpi9tTvE56H"
+          },
+          "source": {
+            "$ref": "zlVSfdmpHXpi9tTvE56H"
+          },
+          "target": {
+            "$ref": "RDNnNnve3TTMTsmUDsTr"
+          }
+        }
+      ]
+    },
+    {
+      "_type": "UMLStereotype",
+      "_id": "juMpCug8aTseBuqZ1aM3",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "Guardrail",
+      "documentation": "Knowhere concept 'guardrail' (specs/20-composants/guardrail.md).",
+      "ownedElements": [
+        {
+          "_type": "UMLExtension",
+          "_id": "kimJlH8a737wWgAkZ31e",
+          "_parent": {
+            "$ref": "juMpCug8aTseBuqZ1aM3"
+          },
+          "source": {
+            "$ref": "juMpCug8aTseBuqZ1aM3"
+          },
+          "target": {
+            "$ref": "RDNnNnve3TTMTsmUDsTr"
+          }
+        }
+      ]
+    },
+    {
+      "_type": "UMLStereotype",
+      "_id": "1a9om76JyBskuCCS+t8Y",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "Router",
+      "documentation": "Knowhere concept 'router' (specs/20-composants/router.md).",
+      "ownedElements": [
+        {
+          "_type": "UMLExtension",
+          "_id": "ut/qe908I7kvCKmETTby",
+          "_parent": {
+            "$ref": "1a9om76JyBskuCCS+t8Y"
+          },
+          "source": {
+            "$ref": "1a9om76JyBskuCCS+t8Y"
+          },
+          "target": {
+            "$ref": "RDNnNnve3TTMTsmUDsTr"
+          }
+        }
+      ]
+    },
+    {
+      "_type": "UMLStereotype",
+      "_id": "rw5LgK6NP/i3kD0LKQJu",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "Orchestrator",
+      "documentation": "Knowhere concept 'orchestrator' (specs/20-composants/orchestrator.md).",
+      "ownedElements": [
+        {
+          "_type": "UMLExtension",
+          "_id": "mbNQMA7SI93JO8SNS9AZ",
+          "_parent": {
+            "$ref": "rw5LgK6NP/i3kD0LKQJu"
+          },
+          "source": {
+            "$ref": "rw5LgK6NP/i3kD0LKQJu"
+          },
+          "target": {
+            "$ref": "RDNnNnve3TTMTsmUDsTr"
+          }
+        }
+      ]
+    },
+    {
+      "_type": "UMLStereotype",
+      "_id": "9guEJpNyUdtWxxt1f1ti",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "MCPServer",
+      "documentation": "Knowhere concept 'mcp-server' (specs/20-composants/mcp-server.md).",
+      "ownedElements": [
+        {
+          "_type": "UMLExtension",
+          "_id": "6V/NHhX1Z8gCakaJ9TTw",
+          "_parent": {
+            "$ref": "9guEJpNyUdtWxxt1f1ti"
+          },
+          "source": {
+            "$ref": "9guEJpNyUdtWxxt1f1ti"
+          },
+          "target": {
+            "$ref": "RDNnNnve3TTMTsmUDsTr"
+          }
+        }
+      ]
+    },
+    {
+      "_type": "UMLStereotype",
+      "_id": "Ec/OeMfCIjnayjJp/nV/",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "ExternalSystem",
+      "documentation": "Knowhere concept 'external-system' (specs/20-composants/external-system.md).",
+      "ownedElements": [
+        {
+          "_type": "UMLExtension",
+          "_id": "zerSVlFxrv8FtMJ55jxX",
+          "_parent": {
+            "$ref": "Ec/OeMfCIjnayjJp/nV/"
+          },
+          "source": {
+            "$ref": "Ec/OeMfCIjnayjJp/nV/"
+          },
+          "target": {
+            "$ref": "RDNnNnve3TTMTsmUDsTr"
+          }
+        }
+      ]
+    },
+    {
+      "_type": "UMLStereotype",
+      "_id": "NpBGhUwHIhDCyBl/UYYs",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "Human",
+      "documentation": "Knowhere concept 'human' (specs/25-acteurs/human.md).",
+      "ownedElements": [
+        {
+          "_type": "UMLExtension",
+          "_id": "5xAzTtvZFSB5Xz2nM7nT",
+          "_parent": {
+            "$ref": "NpBGhUwHIhDCyBl/UYYs"
+          },
+          "source": {
+            "$ref": "NpBGhUwHIhDCyBl/UYYs"
+          },
+          "target": {
+            "$ref": "UKRUJL9DQWvDKfn3tKqI"
+          }
+        }
+      ]
+    },
+    {
+      "_type": "UMLStereotype",
+      "_id": "pBR06tam4Vx32TRBmfrF",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "Prompt",
+      "documentation": "Knowhere concept 'prompt' (specs/30-artifacts/prompt.md).",
+      "ownedElements": [
+        {
+          "_type": "UMLExtension",
+          "_id": "k1d75Njdnw9BiSzpsLcd",
+          "_parent": {
+            "$ref": "pBR06tam4Vx32TRBmfrF"
+          },
+          "source": {
+            "$ref": "pBR06tam4Vx32TRBmfrF"
+          },
+          "target": {
+            "$ref": "l8HH1ygWodtCl0zhnTIw"
+          }
+        }
+      ]
+    },
+    {
+      "_type": "UMLStereotype",
+      "_id": "8G8pH653YIR2UWUH77RA",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "Template",
+      "documentation": "Knowhere concept 'template' (specs/30-artifacts/template.md).",
+      "ownedElements": [
+        {
+          "_type": "UMLExtension",
+          "_id": "S+FyeKA2MmvLMkyf+kvE",
+          "_parent": {
+            "$ref": "8G8pH653YIR2UWUH77RA"
+          },
+          "source": {
+            "$ref": "8G8pH653YIR2UWUH77RA"
+          },
+          "target": {
+            "$ref": "l8HH1ygWodtCl0zhnTIw"
+          }
+        }
+      ]
+    },
+    {
+      "_type": "UMLStereotype",
+      "_id": "ih7TNrUROXogjLQUEJPm",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "Policy",
+      "documentation": "Knowhere concept 'policy' (specs/35-regles/policy.md).",
+      "ownedElements": [
+        {
+          "_type": "UMLExtension",
+          "_id": "oEwuDH/82tzDeShYfzGb",
+          "_parent": {
+            "$ref": "ih7TNrUROXogjLQUEJPm"
+          },
+          "source": {
+            "$ref": "ih7TNrUROXogjLQUEJPm"
+          },
+          "target": {
+            "$ref": "vMN6SpgwlXPHIxvCAfcB"
+          }
+        }
+      ]
+    },
+    {
+      "_type": "UMLStereotype",
+      "_id": "WFw0cws/8AjTAqzkJCz+",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "Runtime",
+      "documentation": "Knowhere concept 'runtime' (specs/40-deploiement/runtime.md).",
+      "ownedElements": [
+        {
+          "_type": "UMLExtension",
+          "_id": "A00lmHaY7xGSLnim0qxk",
+          "_parent": {
+            "$ref": "WFw0cws/8AjTAqzkJCz+"
+          },
+          "source": {
+            "$ref": "WFw0cws/8AjTAqzkJCz+"
+          },
+          "target": {
+            "$ref": "zDIqaJI5ucSyJF/iFfaV"
+          }
+        }
+      ]
+    },
+    {
+      "_type": "UMLStereotype",
+      "_id": "5XWghGYZ5mNXXFXqlnVX",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "Environment",
+      "documentation": "Knowhere concept 'environment' (specs/40-deploiement/environment.md).",
+      "ownedElements": [
+        {
+          "_type": "UMLExtension",
+          "_id": "RrqCYhmWlFFUiQUXnbYF",
+          "_parent": {
+            "$ref": "5XWghGYZ5mNXXFXqlnVX"
+          },
+          "source": {
+            "$ref": "5XWghGYZ5mNXXFXqlnVX"
+          },
+          "target": {
+            "$ref": "P2SeR2aOOVnpxuHTt//R"
+          }
+        }
+      ]
+    },
+    {
+      "_type": "UMLStereotype",
+      "_id": "+qzVPUl3emGa/36xV+pP",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "uses",
+      "documentation": "Knowhere relation 'uses' (specs/60-relations/relations.md, RE-002).",
+      "ownedElements": [
+        {
+          "_type": "UMLExtension",
+          "_id": "Xwr6kw5y8xgAPGgbMHCJ",
+          "_parent": {
+            "$ref": "+qzVPUl3emGa/36xV+pP"
+          },
+          "source": {
+            "$ref": "+qzVPUl3emGa/36xV+pP"
+          },
+          "target": {
+            "$ref": "jJt+8gz69vC0S7/WE4nh"
+          }
+        }
+      ]
+    },
+    {
+      "_type": "UMLStereotype",
+      "_id": "eSrFZG/99jaK5o6W0qrZ",
+      "_parent": {
+        "$ref": "Dwh/s5kkDFUG0rej7OVM"
+      },
+      "name": "enforces",
+      "documentation": "Knowhere relation 'enforces' (specs/60-relations/relations.md, RE-005).",
+      "ownedElements": [
+        {
+          "_type": "UMLExtension",
+          "_id": "R5ERYeBpv9i/I9P/IER1",
+          "_parent": {
+            "$ref": "eSrFZG/99jaK5o6W0qrZ"
+          },
+          "source": {
+            "$ref": "eSrFZG/99jaK5o6W0qrZ"
+          },
+          "target": {
+            "$ref": "jJt+8gz69vC0S7/WE4nh"
+          }
+        }
+      ]
+    }
+  ]
+}

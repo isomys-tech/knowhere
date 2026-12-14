@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="508" viewBox="0 0 1040 508" role="img" aria-labelledby="support-architecture-title support-architecture-desc">
+  <title id="support-architecture-title">Support system architecture</title>
+  <desc id="support-architecture-desc">SupportAgent uses a reasoning model, conversation memory and product documentation, and requires a CRM tool supplied by CRMGateway. Memory and documentation use SupportStore. PIIFilter enforces the NoExternalPII policy.</desc>
+  <defs>
+    <marker id="support-architecture-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4 0 8Z" fill="#43566b"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="506" rx="23" fill="#f3f6f9" stroke="#cfdae4"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <text x="40" y="57" fill="#17283c" font-size="32" font-weight="700">Support system architecture</text>
+    <path d="M40 77H1000" stroke="#cfdae4"/>
+    <g fill="#fff" stroke="#afc0cf" stroke-width="1.5">
+      <rect x="40" y="110" width="150" height="64" rx="11"/>
+      <rect x="278" y="110" width="230" height="64" rx="11"/>
+      <rect x="40" y="358" width="159" height="64" rx="11"/>
+      <rect x="286" y="358" width="180" height="64" rx="11"/>
+      <rect x="594" y="116" width="186" height="64" rx="11"/>
+      <rect x="594" y="221" width="186" height="64" rx="11"/>
+      <rect x="594" y="326" width="186" height="64" rx="11"/>
+      <rect x="858" y="254" width="142" height="64" rx="11"/>
+    </g>
+    <rect x="286" y="217" width="180" height="72" rx="11" fill="#193e52"/>
+    <g fill="none" stroke="#43566b" stroke-width="1.7" marker-end="url(#support-architecture-arrow)">
+      <path d="M191 142H276"/>
+      <path d="M200 390H284"/>
+      <path d="M376 290V356"/>
+      <path d="M467 239H538V148H592"/>
+      <path d="M467 253H592"/>
+      <path d="M467 267H538V358H592"/>
+      <path d="M781 253H820V274H856"/>
+      <path d="M781 358H820V300H856"/>
+    </g>
+    <g fill="#43566b" font-size="13">
+      <text x="234" y="132" text-anchor="middle">enforces</text>
+      <text x="241" y="380" text-anchor="middle">provides</text>
+      <text x="389" y="329">requires</text>
+      <text x="572" y="139" text-anchor="middle">uses</text>
+      <text x="562" y="245" text-anchor="middle">uses</text>
+      <text x="562" y="350" text-anchor="middle">uses</text>
+      <text x="799" y="245" text-anchor="middle">uses</text>
+      <text x="799" y="350" text-anchor="middle">uses</text>
+    </g>
+    <g fill="#486078" font-size="13">
+      <text x="54" y="134">«Guardrail»</text><text x="292" y="134">«Policy» · Scope: SupportAgent</text>
+      <text x="54" y="382">«MCPServer»</text><text x="300" y="382">«Tool»</text>
+      <text x="608" y="140">«Model»</text><text x="608" y="245">«Memory»</text>
+      <text x="608" y="350">«KnowledgeBase»</text><text x="872" y="278">«DataStore»</text>
+    </g>
+    <g fill="#17283c" font-size="16" font-weight="650">
+      <text x="54" y="157">PIIFilter</text><text x="292" y="157">NoExternalPII</text>
+      <text x="54" y="405">CRMGateway</text><text x="300" y="405">CRMLookup</text>
+      <text x="608" y="163">ReasoningModel</text><text x="608" y="268">ConversationMemory</text>
+      <text x="608" y="373">ProductDocs</text><text x="872" y="301">SupportStore</text>
+    </g>
+    <text x="302" y="244" fill="#c8e5ee" font-size="13">«Agent»</text>
+    <text x="302" y="269" fill="#fff" font-size="20" font-weight="700">SupportAgent</text>
+    <path d="M40 448H1000" stroke="#cfdae4"/>
+    <text x="40" y="478" fill="#486078" font-size="14">Human roles</text>
+    <text x="142" y="478" fill="#17283c" font-size="15" font-weight="650">Customer · Approver</text>
+  </g>
+</svg>

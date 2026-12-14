@@ -1,0 +1,265 @@
+[
+  {
+    "label": "Knowhere — Elements",
+    "id": "knowhere-elements",
+    "diagram-types": [
+      "UMLComponentDiagram",
+      "UMLClassDiagram"
+    ],
+    "items": [
+      {
+        "label": "Agent",
+        "id": "knowhere-agent",
+        "icon": "icon-UMLComponent",
+        "rubberband": "rect",
+        "command": "knowhere:create-element",
+        "command-arg": {
+          "knowhere": "agent"
+        }
+      },
+      {
+        "label": "Model",
+        "id": "knowhere-model",
+        "icon": "icon-UMLComponent",
+        "rubberband": "rect",
+        "command": "knowhere:create-element",
+        "command-arg": {
+          "knowhere": "model"
+        }
+      },
+      {
+        "label": "Tool",
+        "id": "knowhere-tool",
+        "icon": "icon-UMLInterface",
+        "rubberband": "rect",
+        "command": "knowhere:create-element",
+        "command-arg": {
+          "knowhere": "tool"
+        }
+      },
+      {
+        "label": "Memory",
+        "id": "knowhere-memory",
+        "icon": "icon-UMLComponent",
+        "rubberband": "rect",
+        "command": "knowhere:create-element",
+        "command-arg": {
+          "knowhere": "memory"
+        }
+      },
+      {
+        "label": "Knowledge Base",
+        "id": "knowhere-knowledge-base",
+        "icon": "icon-UMLComponent",
+        "rubberband": "rect",
+        "command": "knowhere:create-element",
+        "command-arg": {
+          "knowhere": "knowledge-base"
+        }
+      },
+      {
+        "label": "Data Store",
+        "id": "knowhere-data-store",
+        "icon": "icon-UMLComponent",
+        "rubberband": "rect",
+        "command": "knowhere:create-element",
+        "command-arg": {
+          "knowhere": "data-store"
+        }
+      },
+      {
+        "label": "Guardrail",
+        "id": "knowhere-guardrail",
+        "icon": "icon-UMLComponent",
+        "rubberband": "rect",
+        "command": "knowhere:create-element",
+        "command-arg": {
+          "knowhere": "guardrail"
+        }
+      },
+      {
+        "label": "Router",
+        "id": "knowhere-router",
+        "icon": "icon-UMLComponent",
+        "rubberband": "rect",
+        "command": "knowhere:create-element",
+        "command-arg": {
+          "knowhere": "router"
+        }
+      },
+      {
+        "label": "Orchestrator",
+        "id": "knowhere-orchestrator",
+        "icon": "icon-UMLComponent",
+        "rubberband": "rect",
+        "command": "knowhere:create-element",
+        "command-arg": {
+          "knowhere": "orchestrator"
+        }
+      },
+      {
+        "label": "MCP Server",
+        "id": "knowhere-mcp-server",
+        "icon": "icon-UMLComponent",
+        "rubberband": "rect",
+        "command": "knowhere:create-element",
+        "command-arg": {
+          "knowhere": "mcp-server"
+        }
+      },
+      {
+        "label": "External System",
+        "id": "knowhere-external-system",
+        "icon": "icon-UMLComponent",
+        "rubberband": "rect",
+        "command": "knowhere:create-element",
+        "command-arg": {
+          "knowhere": "external-system"
+        }
+      },
+      {
+        "label": "Prompt",
+        "id": "knowhere-prompt",
+        "icon": "icon-UMLArtifact",
+        "rubberband": "rect",
+        "command": "knowhere:create-element",
+        "command-arg": {
+          "knowhere": "prompt"
+        }
+      },
+      {
+        "label": "Template",
+        "id": "knowhere-template",
+        "icon": "icon-UMLArtifact",
+        "rubberband": "rect",
+        "command": "knowhere:create-element",
+        "command-arg": {
+          "knowhere": "template"
+        }
+      }
+    ]
+  },
+  {
+    "label": "Knowhere — Relations",
+    "id": "knowhere-relations",
+    "diagram-types": [
+      "UMLComponentDiagram",
+      "UMLClassDiagram",
+      "UMLDeploymentDiagram"
+    ],
+    "items": [
+      {
+        "label": "Uses «uses»",
+        "id": "knowhere-rel-uses",
+        "icon": "icon-UMLDependency",
+        "rubberband": "line",
+        "command": "knowhere:create-relation",
+        "command-arg": {
+          "knowhereRelation": "uses"
+        }
+      },
+      {
+        "label": "Requires Tool",
+        "id": "knowhere-rel-requires-tool",
+        "icon": "icon-UMLDependency",
+        "rubberband": "line",
+        "command": "knowhere:create-relation",
+        "command-arg": {
+          "knowhereRelation": "requires-tool"
+        }
+      },
+      {
+        "label": "Provides Tool",
+        "id": "knowhere-rel-provides-tool",
+        "icon": "icon-UMLInterfaceRealization",
+        "rubberband": "line",
+        "command": "knowhere:create-relation",
+        "command-arg": {
+          "knowhereRelation": "provides-tool"
+        }
+      },
+      {
+        "label": "Enforces «enforces»",
+        "id": "knowhere-rel-enforces",
+        "icon": "icon-UMLDependency",
+        "rubberband": "line",
+        "command": "knowhere:create-relation",
+        "command-arg": {
+          "knowhereRelation": "enforces"
+        }
+      }
+    ]
+  },
+  {
+    "label": "Knowhere — Rules",
+    "id": "knowhere-rules",
+    "diagram-types": [
+      "UMLComponentDiagram",
+      "UMLClassDiagram",
+      "UMLDeploymentDiagram",
+      "UMLUseCaseDiagram"
+    ],
+    "items": [
+      {
+        "label": "Policy",
+        "id": "knowhere-policy",
+        "icon": "icon-UMLConstraint",
+        "rubberband": "rect",
+        "command": "knowhere:create-element",
+        "command-arg": {
+          "knowhere": "policy"
+        }
+      }
+    ]
+  },
+  {
+    "label": "Knowhere — Deployment",
+    "id": "knowhere-deployment",
+    "diagram-types": [
+      "UMLDeploymentDiagram"
+    ],
+    "items": [
+      {
+        "label": "Runtime",
+        "id": "knowhere-runtime",
+        "icon": "icon-UMLNode",
+        "rubberband": "rect",
+        "command": "knowhere:create-element",
+        "command-arg": {
+          "knowhere": "runtime"
+        }
+      },
+      {
+        "label": "Environment",
+        "id": "knowhere-environment",
+        "icon": "icon-UMLPackage",
+        "rubberband": "rect",
+        "command": "knowhere:create-element",
+        "command-arg": {
+          "knowhere": "environment"
+        }
+      }
+    ]
+  },
+  {
+    "label": "Knowhere — Actors",
+    "id": "knowhere-actors",
+    "diagram-types": [
+      "UMLUseCaseDiagram",
+      "UMLComponentDiagram",
+      "UMLClassDiagram"
+    ],
+    "items": [
+      {
+        "label": "Human",
+        "id": "knowhere-human",
+        "icon": "icon-UMLActor",
+        "rubberband": "rect",
+        "command": "knowhere:create-element",
+        "command-arg": {
+          "knowhere": "human"
+        }
+      }
+    ]
+  }
+]

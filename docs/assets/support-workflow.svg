@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="830" viewBox="0 0 820 830" role="img" aria-labelledby="support-workflow-title support-workflow-desc">
+  <title id="support-workflow-title">Support request workflow</title>
+  <desc id="support-workflow-desc">SupportAgent validates a request, asks the customer if needed, reasons and looks up CRM. The Approver handles the approval request. The workflow executes only on approval.</desc>
+  <defs>
+    <marker id="support-workflow-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4 0 8Z" fill="#43566b"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="818" height="828" rx="23" fill="#f3f6f9" stroke="#cfdae4"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <text x="36" y="57" fill="#17283c" font-size="32" font-weight="700">Support request workflow</text>
+    <rect x="36" y="88" width="748" height="710" rx="16" fill="#fff" stroke="#afc0cf"/>
+    <path d="M540 89V797M37 134H783" stroke="#afc0cf"/>
+    <text x="56" y="116" fill="#193e52" font-size="16" font-weight="700">SupportAgent</text>
+    <text x="560" y="116" fill="#193e52" font-size="16" font-weight="700">Approver</text>
+    <g fill="#f3f6f9" stroke="#afc0cf" stroke-width="1.5">
+      <rect x="219" y="185" width="208" height="48" rx="10"/>
+      <rect x="58" y="282" width="146" height="48" rx="10"/>
+      <rect x="219" y="389" width="208" height="48" rx="10"/>
+      <rect x="219" y="462" width="208" height="61" rx="10"/>
+      <rect x="219" y="689" width="208" height="48" rx="10"/>
+    </g>
+    <rect x="562" y="526" width="200" height="56" rx="10" fill="#e1eff2" stroke="#7ea7b0" stroke-width="1.5"/>
+    <g fill="#fff" stroke="#43566b" stroke-width="1.7">
+      <path d="M323 261l14 14-14 14-14-14Z"/>
+      <path d="M323 335l14 14-14 14-14-14Z"/>
+      <path d="M323 619l14 14-14 14-14-14Z"/>
+    </g>
+    <g fill="none" stroke="#43566b" stroke-width="1.7" marker-end="url(#support-workflow-arrow)">
+      <path d="M323 161V183"/>
+      <path d="M323 234V259"/>
+      <path d="M308 275H131V280"/>
+      <path d="M323 290V333"/>
+      <path d="M131 331V349H307"/>
+      <path d="M323 364V387"/>
+      <path d="M323 438V460"/>
+      <path d="M323 524V554H560"/>
+      <path d="M662 583V602H323V617"/>
+      <path d="M323 648V687"/>
+      <path d="M323 738V768"/>
+      <path d="M338 633H478V780H335"/>
+    </g>
+    <circle cx="323" cy="153" r="7" fill="#193e52"/>
+    <circle cx="323" cy="780" r="10" fill="#fff" stroke="#193e52" stroke-width="1.5"/>
+    <circle cx="323" cy="780" r="6" fill="#193e52"/>
+    <g fill="#17283c" font-size="16" font-weight="650" text-anchor="middle">
+      <text x="323" y="215">Validate request</text>
+      <text x="131" y="312">Ask customer</text>
+      <text x="323" y="419">Agent reasons</text>
+      <text x="323" y="487">Lookup CRM</text>
+      <text x="662" y="560" font-size="15">Request human approval</text>
+      <text x="323" y="719">Execute</text>
+    </g>
+    <g fill="#43566b" font-size="13">
+      <text x="235" y="267">[no]</text><text x="334" y="315">[yes]</text>
+      <text x="334" y="671">[approve]</text><text x="396" y="625">[reject]</text>
+      <text x="323" y="509" text-anchor="middle">CRMLookup::getCustomer</text>
+    </g>
+  </g>
+</svg>

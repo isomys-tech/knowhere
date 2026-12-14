@@ -1,0 +1,36 @@
+{
+  "menu": [
+    {
+      "id": "tools",
+      "submenu": [
+        {
+          "label": "Knowhere",
+          "id": "tools.knowhere",
+          "submenu": [
+            { "label": "Edit Knowhere Properties...", "id": "tools.knowhere.edit-properties", "command": "knowhere:edit-properties" },
+            { "label": "Add Policy to Selected Element", "id": "tools.knowhere.add-policy", "command": "knowhere:add-policy" },
+            { "label": "Set Policy Scope from Selection", "id": "tools.knowhere.set-policy-scope", "command": "knowhere:set-policy-scope" },
+            { "label": "Set Partition Element...", "id": "tools.knowhere.set-partition-element", "command": "knowhere:set-partition-element" },
+            { "label": "Set Output Template...", "id": "tools.knowhere.set-output-template", "command": "knowhere:set-output-template" },
+            { "label": "Clear Output Template", "id": "tools.knowhere.clear-output-template", "command": "knowhere:clear-output-template" },
+            { "label": "Validate Knowhere Model", "id": "tools.knowhere.validate", "command": "knowhere:validate" },
+            { "label": "Declare Language Version...", "id": "tools.knowhere.declare-language-version", "command": "knowhere:declare-language-version" },
+            { "label": "Update Knowhere Profile", "id": "tools.knowhere.update-profile", "command": "knowhere:update-profile" },
+            { "type": "separator" },
+            { "label": "Run Self-Test (new empty project)", "id": "tools.knowhere.self-test", "command": "knowhere:self-test" },
+            { "label": "Build Acceptance Example", "id": "tools.knowhere.build-acceptance", "command": "knowhere:build-acceptance" }
+          ]
+        }
+      ]
+    }
+  ],
+  "context-menu": {
+    "#diagram-canvas": [
+      { "type": "separator" },
+      { "label": "Edit Knowhere Properties...", "id": "knowhere.ctx.edit-properties", "command": "knowhere:edit-properties" },
+      { "label": "Add Knowhere Policy", "id": "knowhere.ctx.add-policy", "command": "knowhere:add-policy" },
+      { "label": "Set Partition Element...", "id": "knowhere.ctx.set-partition-element", "command": "knowhere:set-partition-element" },
+      { "label": "Set Output Template...", "id": "knowhere.ctx.set-output-template", "command": "knowhere:set-output-template" }
+    ]
+  }
+}

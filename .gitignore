@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.*
+website/.astro/
+website/dist/
+website/src/content/docs/
+staruml-extension/.selftest-result.json

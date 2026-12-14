@@ -1,0 +1,16 @@
+{
+  "name": "knowhere-website",
+  "private": true,
+  "type": "module",
+  "description": "Knowhere documentation website (Astro + Starlight, English and French). Content is generated from ../docs and ../ai-manual.",
+  "scripts": {
+    "sync": "node scripts/sync-content.mjs",
+    "dev": "node scripts/sync-content.mjs && astro dev",
+    "build": "node scripts/sync-content.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.42.6",
+    "astro": "^7.3.8"
+  }
+}
