@@ -6,6 +6,8 @@
 
 Knowhere is an open-source toolkit for **Model-Based Agentic Systems Engineering (MBASE)**. It combines a UML-first modelling language, a StarUML extension and verification tools for designing agentic systems.
 
+![Knowhere illustration showing UML views connected to agents, tools and data](docs/assets/Knowhere_UML-neo-systèmes-agentiques.png)
+
 **Brain before muscle — Define the system before building it.**
 
 ## From MBSE to MBASE
