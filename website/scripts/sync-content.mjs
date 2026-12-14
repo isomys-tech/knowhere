@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url'
 const here = path.dirname(fileURLToPath(import.meta.url))
 const REPO = path.resolve(here, '..', '..')
 const OUT = path.resolve(here, '..', 'src', 'content', 'docs')
-const GITHUB = 'https://github.com/PPBarzin/knowhere-public/blob/main/'
+const GITHUB = 'https://github.com/isomys-tech/knowhere/blob/main/'
 const ASSETS_SOURCE = 'docs/assets'
 const ASSETS_COPY = '_assets'
 

@@ -16,7 +16,7 @@ export default defineConfig({
         root: { label: 'English', lang: 'en' },
         fr: { label: 'Français', lang: 'fr' }
       },
-      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/PPBarzin/knowhere-public' }],
+      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/isomys-tech/knowhere' }],
       sidebar: [
         {
           label: 'Start',

@@ -1,10 +1,16 @@
 # Knowhere
 
+**Alpha** · [MIT License](LICENSE)
+
+**English** · [Français](README.fr.md)
+
+Knowhere is an open-source toolkit for **Model-Based Agentic Systems Engineering (MBASE)**. It combines a UML-first modelling language, a StarUML extension and verification tools for designing agentic systems.
+
 **Brain before muscle — Define the system before building it.**
 
-**Knowhere — An Isomys Project.** Created by Pierre-Philippe Barzin. It provides a UML-first modelling language, a StarUML extension and verification tools for designing agentic systems.
+## From MBSE to MBASE
 
-When responsibilities, permissions and decision rules live across prompts, code and configuration, they are hard to review and harder to carry over to another stack. **Model-Based Agentic Systems Engineering** makes a versioned system model the reference for design, review, implementation and verification. It gives architects, engineers and implementation assistants a shared account of what the system must do and which decisions are still open.
+In **Model-Based Systems Engineering (MBSE)**, engineers use models to support requirements, design and verification throughout a system’s lifecycle. MBASE applies that approach to agentic systems. A versioned model makes agent responsibilities, tool access and human decisions visible before implementation. Teams can review those decisions together, verify an implementation against the model and change execution tools where the model leaves the choice open. [INCOSE’s MBSE overview](https://www.incose.org/group/mbse-initiative/)
 
 **The model is the durable asset. The execution stack should remain replaceable.**
 
@@ -50,4 +56,8 @@ The roadmap prioritises installation and onboarding, feedback from modelling and
 | [Implementation procedure](sop/knowhere-implementation-workflow.md) | Preparing and qualifying an implementation against a model |
 | [Contributing](CONTRIBUTING.md) | Test changes and report bugs, modelling gaps or documentation issues |
 
-Isomys can provide consulting, modelling, audit and implementation services alongside the open language and tooling. See the [MIT License](LICENSE) and [third-party notices](NOTICE.md).
+If you try Knowhere, share a modelling scenario, a validator finding or a gap you encountered. For feedback and technical discussions, contact [Pierre-Philippe Barzin on LinkedIn](https://www.linkedin.com/in/pierre-philippe-barzin/).
+
+## About Isomys
+
+**Knowhere — An Isomys Project.** Created by Pierre-Philippe Barzin. Isomys is a technology consulting practice in development, focused on architecture, modelling, audit and implementation for agentic systems. See the [third-party notices](NOTICE.md).
