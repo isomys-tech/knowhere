@@ -1,6 +1,6 @@
 # Knowhere — Métamodèle
 
-**Statut :** Alpha — approuvé pour Knowhere 0.1.0-alpha, à l'exception des éléments explicitement marqués « proposé »  
+**Statut :** Alpha — approuvé pour Knowhere 0.1.0-alpha.2, à l'exception des éléments explicitement marqués « proposé »\
 **Version :** 0.3  
 **Langue de référence :** Français  
 **Dépend de :** `00-specification-generale` v0.3  
@@ -415,6 +415,8 @@ Le nombre de propriétés obligatoires doit être minimal.
 
 Par défaut, une propriété est optionnelle sauf si l'absence de cette propriété rend le concept ambigu, invalide ou inutilisable.
 
+
+À partir de `0.1.0-alpha.2`, un `«Prompt»` peut déclarer un contrat d'entrée facultatif (`PR-004`). Son marqueur explicite `declaresInputs` donne aux attributs UML qu'il possède le sens d'entrées typées du Prompt. Leur multiplicité indique si une valeur est obligatoire. Voir [Prompt](30-artifacts/prompt.md).
 
 ### 10.5 Intention avant mécanisme
 

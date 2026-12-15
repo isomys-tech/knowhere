@@ -43,7 +43,7 @@ Each element is identified by its UML metaclass **and** its Knowhere stereotype.
 | Router | Identifiable component whose main responsibility is selecting a destination or path (`RO-001`) | Component `«Router»` | `mission` string M |
 | Orchestrator | Runtime component coordinating several components, steps or workflows (`OR-001`) | Component `«Orchestrator»` | `mission` string M |
 | Human | Person or human role (`HU-001`) | Actor `«Human»` | none (`HU-002`) |
-| Prompt | Instruction artifact with architectural identity; its final text is not required (`PR-002`, `PR-003`) | Artifact `«Prompt»` (`PR-001`) | `intent` string M |
+| Prompt | Instruction artifact with architectural identity; its final text is not required (`PR-002`, `PR-003`) | Artifact `«Prompt»` (`PR-001`) | `intent` string M, `declaresInputs` Boolean O (`PR-004`) |
 | Template | Output contract: the structure of a deliverable, NOT a behavioural prompt (`TE-002`). Its content is the UML `documentation`, with two sections that start on the exact lines `## Template` (structure with `{{placeholder}}`s) and `## Placeholders` (meaning of each placeholder: required or optional, constraints) (`TE-003`). It is referenced by `Action.outputTemplate` (workflow-semantics §2.1). | Artifact `«Template»` (`TE-001`) | `documentation` (UML) M |
 | Policy | Named, reusable normative rule; a constraint, never a preference (`PO-003`) | Constraint `«Policy»` (`PO-001`) | rule = UML `specification` M (`PO-002`); `category` enum O {security, privacy, safety, compliance, data, performance, availability, cost, business, other} (`CO-006`); `verification` string O (`CO-007`) |
 | Runtime | Software execution environment (`RU-001`) | Node `«Runtime»` | `requirements` string O (`RU-002`) |
@@ -55,6 +55,8 @@ Interpretation rules:
 - `provider` and `model` are NOT Agent properties (`AG-005`). An Agent without a Model relation leaves the Model choice free (`AG-008`).
 - A Router or Orchestrator that fully meets the Agent definition SHOULD be modelled as an Agent (`RO-003`, `OR-003`). A local decision SHOULD be a UML Decision Node (`RO-002`). A plain sequence of steps is a UML Activity (`OR-002`, `WF-001`).
 - A Guardrail is the mechanism and a Policy is the rule. A Policy MAY exist without a Guardrail (`GR-002`, `policy` §4).
+
+- When a Prompt declares an input contract in `0.1.0-alpha.2` (`PR-004`), its implementation MUST respect the declared names, primitive types and cardinalities. A marked Prompt with no attributes has an explicitly empty contract. A missing or false marker leaves the implementation free from any Knowhere input contract. A prompt body is optional. Jinja notation in a provided body does not constrain the target runtime.
 
 ## 3. Relations
 

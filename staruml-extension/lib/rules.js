@@ -14,6 +14,7 @@ const defs = require('./definitions')
 const mu = require('./model-utils')
 const caps = require('./capabilities')
 const ag = require('./activity-graph')
+const inputs = require('./prompt-inputs')
 
 // Minimal UML type hierarchy needed for offline (.mdj) evaluation.
 const SUBTYPES = {
@@ -126,6 +127,32 @@ RULES.push({
     if ((elem.constrainedElements || []).length > 0) return true
     return !!elem._parent && isA(elem._parent, 'UMLModelElement')
   }
+})
+
+// --- Prompt inputs (specs/30-artifacts/prompt.md) ---------------------------
+RULES.push({
+  id: 'PR-V003', severity: 'ERROR', appliesTo: ['UMLArtifact'],
+  message: 'A «Prompt» declaresInputs marker must be a single native Boolean Tag.',
+  check: elem => {
+    if (!inputs.isPrompt(elem)) return true
+    const marker = inputs.marker(elem)
+    // An ordinary UML tag with this name predates the PL4 contract.
+    const historical = mu.languageVersion(elem.stereotype._parent) === defs.LEGACY_LANGUAGE_VERSION
+    return marker.valid || (historical && !marker.optedIn)
+  }
+})
+
+RULES.push({
+  id: 'PR-V004', severity: 'ERROR', appliesTo: ['UMLArtifact'],
+  message: 'Each declared «Prompt» input must be a directly owned UMLAttribute with a unique valid name, an allowed primitive type reference, and multiplicity 1 or 0..1.',
+  check: elem => !inputs.isPrompt(elem) || inputs.inspectInputs(elem).problems.length === 0,
+  detail: elem => inputs.inspectInputs(elem).problems.join('; ')
+})
+
+RULES.push({
+  id: 'PR-V005', severity: 'ERROR', appliesTo: ['UMLArtifact'],
+  message: `An explicit «Prompt» input contract requires Knowhere ${defs.LANGUAGE_VERSION}. Declare the version explicitly after reviewing the model.`,
+  check: elem => !inputs.declaresInputs(elem) || mu.languageVersion(elem.stereotype._parent) === defs.LANGUAGE_VERSION
 })
 
 // --- Templates (specs/30-artifacts/template.md) ------------------------------
@@ -501,14 +528,14 @@ RULES.push({
 // --- Language version (specs/00-specification-generale §14) -----------------
 RULES.push({
   id: 'VR-V001', severity: 'WARN', appliesTo: ['UMLProfile'],
-  message: `The Knowhere profile declares no language version: the model is unversioned (pre-alpha). Use Tools > Knowhere > Declare Language Version... once the model conforms to Knowhere ${defs.LANGUAGE_VERSION} (VR-001).`,
+  message: `The Knowhere profile requires one valid languageVersion Tag. The model has no unambiguous declared version. Use Tools > Knowhere > Declare Language Version... once the model conforms to Knowhere ${defs.LANGUAGE_VERSION} (VR-001).`,
   check: elem => !mu.isKnowhereProfile(elem) || !!mu.languageVersion(elem)
 })
 
 RULES.push({
   id: 'VR-V002', severity: 'WARN', appliesTo: ['UMLProfile'],
-  message: `The model declares a Knowhere language version different from the version supported by this tool (${defs.LANGUAGE_VERSION}) (VR-001).`,
-  check: elem => !mu.languageVersion(elem) || mu.languageVersion(elem) === defs.LANGUAGE_VERSION
+  message: `The model declares a Knowhere language version this tool does not support (supported: ${defs.SUPPORTED_LANGUAGE_VERSIONS.join(', ')}) (VR-001).`,
+  check: elem => !mu.languageVersion(elem) || defs.SUPPORTED_LANGUAGE_VERSIONS.includes(mu.languageVersion(elem))
 })
 
 // --- Model integrity (specs/00-specification-generale §11) -------------------

@@ -1,6 +1,6 @@
 # Procédure d’implémentation des systèmes Knowhere
 
-**Version de la procédure** `1.0` · **Langage compatible** `0.1.0-alpha`
+**Version de la procédure** `1.0` · **Langage compatible** `0.1.0-alpha.2` et `0.1.0-alpha`
 
 Cette procédure s’applique après le [handoff de modélisation](knowhere-modelling-workflow.md#12-handoff-vers-limplementation-ai). Elle applique le [contrat d’implémentation v1](implementation-contract-v1.md) et relie un modèle validé à une version candidate vérifiée.
 
@@ -12,8 +12,10 @@ L’Implementer lit la version et les constats de validation, calcule le SHA-256
 
 ```sh
 sha256sum chemin/vers/modele.mdj
-node staruml-extension/tools/mdj-inspect.js chemin/vers/modele.mdj
+node staruml-extension/tools/mdj-inspect.js --qualify chemin/vers/modele.mdj
 ```
+
+Retenir une révision de l’inspecteur qui prend en charge le langage déclaré et PR-004 si le modèle contient un contrat d’entrée actif. Exiger `qualification.accepted: true`, relever la version déclarée et examiner `validation`. Un ancien lecteur peut sortir avec le code `0` malgré `VR-V002` et omettre le contrat. Une incompatibilité ou une preuve de qualification manquante bloque le handoff concerné.
 
 ## Phase A — Analyse en lecture seule
 
@@ -40,9 +42,19 @@ Tester chaque tranche puis une révision intégrée identifiable. Exécuter les 
 
 Le responsable d’implémentation confie à un relecteur indépendant une revue en lecture seule dans un contexte distinct de l’Implementer. La demande contient le modèle, son empreinte, les spécifications compatibles, les arbitrages approuvés, la révision candidate et les contraintes de sécurité et d’exécution. Le relecteur établit ses obligations et contrôles à partir de la baseline avant de lire les hypothèses, le plan ou le bilan de l’auteur. Il peut ensuite les comparer à ses propres constats. Si une compétence d’exécution technique est nécessaire, le responsable d’implémentation réalise les contrôles correspondants ou les confie à un spécialiste qui n’a pas écrit la partie examinée. Si une revue indépendante n’est pas réalisable, le rapport final la signale comme manquante.
 
-Vérifier responsabilités, permissions, approbations, Policies, résultat et portée de chaque garde, interactions entre Activities et comportements libres. Examiner les preuves et les scénarios non nominaux, la reprise et les effets externes. Vérifier la révision et la configuration exactes. Exécuter les contrôles autorisés ou fournir un scénario reproductible et le niveau de preuve obtenu. Un test de l’Implementer reste une preuve utile à confronter à la baseline et aux contrôles indépendants.
+Rejouer le contrôle de qualification de la baseline avec des références compatibles et vérifier la preuve de lecture des contrats PR-004 applicables. Vérifier responsabilités, permissions, approbations, Policies, résultat et portée de chaque garde, interactions entre Activities et comportements libres. Examiner les preuves et les scénarios non nominaux, la reprise et les effets externes. Vérifier la révision et la configuration exactes. Exécuter les contrôles autorisés ou fournir un scénario reproductible et le niveau de preuve obtenu. Un test de l’Implementer reste une preuve utile à confronter à la baseline et aux contrôles indépendants.
 
 Pour chaque constat, consigner un identifiant stable, la révision, l’obligation et sa source, l’observation attendue, l’observation obtenue, la preuve et l’impact. Classer le constat comme défaut d’implémentation, lacune de test, ambiguïté du modèle, défaut des spécifications, insuffisance de la méthode ou limitation du runtime ou de l’environnement. Un risque plausible sans preuve suffisante reste un risque ou une hypothèse. Documenter séparément les obligations non testées.
+
+#### Qualification opérationnelle de bout en bout
+
+Pour chaque catégorie de parcours représentatif qui doit progresser de façon autonome, le QC indépendant exige une preuve d’exécution depuis l’interface normale d’exploitation livrée. Il identifie les déclencheurs, les responsabilités et les interventions attendues à partir de la baseline. Sur la révision candidate, il vérifie que le système effectue lui-même les activités dont il est responsable et atteint le résultat attendu, une attente justifiée ou un blocage explicitement identifié. Une attente ou un blocage vaut résultat conforme uniquement si les conditions du parcours le justifient.
+
+Le banc de test peut déclencher le parcours par cette interface, observer son exécution et fournir les entrées externes prévues par le modèle. Toute intervention humaine respecte le rôle, l’autorité et la portée de la décision modélisée. Signaler toute entrée simulée. La simulation d’une décision peut tester une branche du parcours. Pour vérifier l’exercice de l’autorité humaine, une personne habilitée dans le contexte de l’essai prend la décision via l’interface livrée. Quand le parcours le prévoit, le QC vérifie que le système reprend après cette décision. Lorsque la reprise après redémarrage s’applique, le QC vérifie que le système retrouve une progression conforme aux obligations du parcours.
+
+Une succession de transitions commandées par un helper qui se substitue à la coordination du système est insuffisante pour établir l’autonomie. Les appels techniques peuvent servir au diagnostic. La preuve d’autonomie doit provenir d’un parcours qui satisfait les conditions ci-dessus. En cas d’absence de progression, le QC distingue une attente légitime, un déclencheur externe requis par le modèle, une condition non satisfaite, une panne ou un défaut de progression. Si les observations ne permettent pas d’établir la cause, le QC indique cette limite.
+
+Pour chaque parcours, conserver une trace qui relie le déclencheur initial et son interface, les actions exécutées par le système, les interventions externes réellement nécessaires et leurs acteurs, les attentes et leurs justifications, les reprises observées et le résultat final. Pour chaque transition significative, notamment lors des reprises, identifier le déclencheur et l’acteur effectifs. Indiquer dans le rapport QC les catégories couvertes, le résultat de chaque contrôle, les preuves, les écarts et les limites. Justifier tout cas non applicable. Si la trace établit que le système reste immobile alors que les conditions de progression sont réunies, consigner le défaut. Une preuve absente ou insuffisante laisse l’autonomie non vérifiée sur le parcours concerné. Restituer les écarts démontrés et les obligations non vérifiées sur les axes concernés du verdict. Réserver le `PASS` de qualification technique à un candidat qui satisfait ce contrôle pour chaque catégorie applicable.
 
 ### Correction autonome et requalification
 

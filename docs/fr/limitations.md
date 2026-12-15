@@ -2,7 +2,7 @@
 
 [English](../en/limitations.md) · **Français**
 
-Knowhere 0.1.0-alpha laisse délibérément de côté les points suivants. Ce sont des lacunes connues, pas des lacunes cachées. Chaque point renvoie à la spécification qui le diffère.
+Knowhere 0.1.0-alpha.2 laisse délibérément de côté les points suivants. Ce sont des lacunes connues, pas des lacunes cachées. Chaque point renvoie à la spécification qui le diffère.
 
 ## Comportement
 
@@ -22,10 +22,12 @@ Knowhere 0.1.0-alpha laisse délibérément de côté les points suivants. Ce so
 
 ## Versionnement
 
-- **Numéro de version.** La version du langage `0.1.0-alpha` est provisoire jusqu'à confirmation par les Gardiens (`VR-003`).
+- **Version du langage.** `0.1.0-alpha.2` identifie le contrat d’entrée des Prompts. Le lecteur accepte `0.1.0-alpha` pour les modèles historiques sans contrat actif.
 - **Migration.** Il n'existe encore aucune migration entre versions du langage. Les modèles enregistrés avant le versionnement sont signalés comme non versionnés (`VR-V001`). Leur auteur peut déclarer la version avec **Tools > Knowhere > Declare Language Version...** une fois le modèle conforme.
 
-## Outillage
+## Diagrammes et outillage
+
+- **Cycle de vie des vues.** Les statuts de diagramme sont reportés. La baseline validée et le handoff définissent le périmètre du modèle approuvé.
 
 - **StarUML.**
   - La validation dans le panneau propre à StarUML ne s'exécute qu'à l'ouverture / l'enregistrement ; utilisez **Tools > Knowhere > Validate Knowhere Model** à tout moment.

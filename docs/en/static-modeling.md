@@ -6,6 +6,8 @@ This page is the human reference for the **static (structural) view** of an agen
 
 Behavioural modelling is covered separately: linear interaction scenarios are described in [Modelling interactions](interactions.md). Workflows are described in [Modelling workflows](workflows.md), and lifecycles in [Modelling lifecycles](state-machines.md).
 
+See the [glossary](glossary.md) to look up a concept or property.
+
 ## Two principles to keep in mind
 
 **Intent before implementation** (`MM-011`). Describe what the system must do and which qualities it must have, not how to configure it. `creativity = high` is a Knowhere property; `temperature = 0.8` is not.
@@ -56,6 +58,12 @@ In the table, **bold** properties are mandatory and all others are optional. The
 | **Environment** | Package `«Environment»` | `kind` (`development`, `test`, `staging`, `production`, `other`) | A deployment context grouping Runtimes and other deployed elements. | [environment](../../specs/40-deploiement/environment.md) |
 
 An External System, MCP Server or Human needs nothing more than a name. Knowhere does not ask for descriptive properties without architectural value (`ES-002`, `MCP-004`, `HU-002`).
+
+### Declaring Prompt inputs
+
+Select the Prompt and open **Tools > Knowhere > Edit Knowhere Properties…**. Enable **Declare Prompt inputs** to use all directly owned UML attributes as inputs. Review any existing attributes if you enable it on an existing Prompt. Use **Add Prompt Parameter…** to create a named input with a `String`, `Integer` or `Boolean` UML type. Choose `1` for a required input and `0..1` for an optional input. Edit the attribute in the StarUML Property Editor or remove it in the Model Explorer.
+
+New views of an explicitly declared Prompt show the native attributes compartment by default. On an existing view, clear **Suppress Attributes** and enable **Show Multiplicity** in its style settings to see the contract. Toggle **Suppress Attributes** to hide it again. The Prompt body is optional. See the [example model](../../examples/prompt-inputs/README.md).
 
 ## Relations
 

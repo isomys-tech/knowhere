@@ -6,6 +6,8 @@ Cette page est la référence humaine de la **vue statique (structurelle)** d'un
 
 La modélisation comportementale est traitée séparément : les scénarios d'interaction linéaires sont décrits dans [Modéliser les interactions](interactions.md). Les workflows sont décrits dans [Modéliser les workflows](workflows.md), et les cycles de vie dans [Modéliser les cycles de vie](state-machines.md).
 
+Pour retrouver rapidement le sens d’un concept ou d’une propriété, consulter le [glossaire](glossary.md).
+
 ## Deux principes à garder en tête
 
 **Intention avant implémentation** (`MM-011`). Décrivez ce que le système doit faire et les qualités qu'il doit avoir, pas la manière de le configurer. `creativity = high` est une propriété Knowhere ; `temperature = 0.8` n'en est pas une.
@@ -56,6 +58,12 @@ Dans le tableau, les propriétés en **gras** sont obligatoires et toutes les au
 | **Environment** | Package `«Environment»` | `kind` (`development`, `test`, `staging`, `production`, `other`) | Un contexte de déploiement regroupant des Runtimes et d'autres éléments déployés. | [environment](../../specs/40-deploiement/environment.md) |
 
 Un External System, un MCP Server ou un Human n'a besoin de rien de plus qu'un nom. Knowhere ne demande pas de propriétés descriptives sans valeur architecturale (`ES-002`, `MCP-004`, `HU-002`).
+
+### Déclarer les entrées d'un Prompt
+
+Sélectionner le Prompt et ouvrir **Tools > Knowhere > Edit Knowhere Properties…**. Activer **Declare Prompt inputs** pour utiliser tous les attributs UML directement possédés comme entrées. Lors de l'activation sur un Prompt existant, relire ses attributs. Utiliser **Add Prompt Parameter…** pour créer une entrée nommée de type UML `String`, `Integer` ou `Boolean`. Choisir `1` pour une entrée obligatoire et `0..1` pour une entrée facultative. Modifier l'attribut dans le Property Editor de StarUML ou le supprimer dans le Model Explorer.
+
+Les nouvelles vues d'un Prompt qui déclare ses entrées affichent le compartiment natif des attributs par défaut. Sur une vue existante, décocher **Suppress Attributes** et activer **Show Multiplicity** dans les réglages de style pour afficher le contrat. Cocher **Suppress Attributes** pour le masquer. Le corps du Prompt est facultatif. Voir le [modèle d'exemple](../../examples/prompt-inputs/README.md).
 
 ## Relations
 

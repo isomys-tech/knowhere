@@ -8,7 +8,7 @@ La définition canonique du langage est [`/specs`](../../specs). Ce manuel la r�
 
 ## Couverture actuelle
 
-Langage Knowhere **0.1.0-alpha** (provisoire, en attente de confirmation par les Gardiens), tel qu'implémenté par l'extension StarUML `ppbarzin.knowhere` 0.3.0. Il couvre :
+Langage Knowhere **0.1.0-alpha.2**, avec lecture des modèles **0.1.0-alpha**, tel qu'implémenté par l'extension StarUML `ppbarzin.knowhere` 0.4.0. Il couvre :
 
 - l'architecture statique (structurelle) ;
 - les scénarios d'interaction linéaires (Sequence Diagrams) ;
@@ -41,7 +41,7 @@ Les lacunes délibérées sont listées dans [`docs/limitations.md`](../../docs/
 ## Utilitaire de vérification
 
 ```bash
-node staruml-extension/tools/mdj-inspect.js <model.mdj>
+node staruml-extension/tools/mdj-inspect.js --qualify <model.mdj>
 ```
 
 Il affiche un résumé JSON déterministe d'un modèle enregistré : éléments, propriétés, relations, portée des Policies, interactions avec messages ordonnés, workflows avec éléments responsables, machines à états avec leur sujet, déploiements avec leur niveau, et constats de validation. [`examples/acceptance/`](../../examples/acceptance/README.md) contient le modèle d'acceptation de bout en bout (structure, interaction, workflow, cycle de vie, déploiement) et sa sortie.

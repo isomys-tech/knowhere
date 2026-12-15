@@ -119,6 +119,11 @@ function declareLanguageVersion () {
     app.dialogs.showInfoDialog('This project has no Knowhere profile yet: create a Knowhere element first.')
     return
   }
+  const tags = (profile.tags || []).filter(tag => tag.name === defs.LANGUAGE_VERSION_TAG)
+  if (tags.length > 1 || tags.some(tag => mu.typeName(tag) !== 'Tag' || tag.kind !== 'string')) {
+    app.dialogs.showInfoDialog('Resolve duplicate or malformed languageVersion Tags on the Knowhere profile before declaring a version.')
+    return
+  }
   const current = mu.languageVersion(profile)
   if (current === defs.LANGUAGE_VERSION) {
     app.dialogs.showInfoDialog(`This model already declares Knowhere ${current}.`)
@@ -130,7 +135,7 @@ function declareLanguageVersion () {
     (current ? ` (currently ${current})` : ' (currently unversioned)') +
     '? Validate the model afterwards.')
   if (buttonId !== 'ok') return
-  const tag = mu.findTag(profile, defs.LANGUAGE_VERSION_TAG)
+  const [tag] = tags
   if (tag) {
     app.engine.setProperty(tag, 'value', defs.LANGUAGE_VERSION)
   } else {

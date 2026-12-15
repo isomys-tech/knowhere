@@ -1,0 +1,208 @@
+{
+  "_type": "Project",
+  "_id": "PROJECT",
+  "name": "Prompt inputs",
+  "ownedElements": [
+    {
+      "_type": "UMLProfile",
+      "_id": "Dwh/s5kkDFUG0rej7OVM",
+      "name": "Knowhere",
+      "documentation": "Knowhere UML profile. Generated from staruml-extension/lib/definitions.js; the canonical definition of Knowhere is /specs.",
+      "tags": [
+        {
+          "_type": "Tag",
+          "_id": "VA+cx9z5QF5lAk1PzGD1",
+          "_parent": {
+            "$ref": "Dwh/s5kkDFUG0rej7OVM"
+          },
+          "name": "languageVersion",
+          "kind": "string",
+          "value": "0.1.0-alpha.2"
+        }
+      ],
+      "ownedElements": [
+        {
+          "_type": "UMLMetaClass",
+          "_id": "l8HH1ygWodtCl0zhnTIw",
+          "_parent": {
+            "$ref": "Dwh/s5kkDFUG0rej7OVM"
+          },
+          "name": "UMLArtifact"
+        },
+        {
+          "_type": "UMLStereotype",
+          "_id": "pBR06tam4Vx32TRBmfrF",
+          "_parent": {
+            "$ref": "Dwh/s5kkDFUG0rej7OVM"
+          },
+          "name": "Prompt",
+          "documentation": "Knowhere concept 'prompt' (specs/30-artifacts/prompt.md). Optional input contract: instance Boolean Tag declaresInputs and owned UML attributes (PR-004).",
+          "ownedElements": [
+            {
+              "_type": "UMLExtension",
+              "_id": "k1d75Njdnw9BiSzpsLcd",
+              "_parent": {
+                "$ref": "pBR06tam4Vx32TRBmfrF"
+              },
+              "source": {
+                "$ref": "pBR06tam4Vx32TRBmfrF"
+              },
+              "target": {
+                "$ref": "l8HH1ygWodtCl0zhnTIw"
+              }
+            }
+          ]
+        }
+      ],
+      "_parent": {
+        "$ref": "PROJECT"
+      }
+    },
+    {
+      "_type": "UMLModel",
+      "_id": "T1",
+      "_parent": {
+        "$ref": "PROJECT"
+      },
+      "name": "Model",
+      "ownedElements": [
+        {
+          "_type": "UMLPrimitiveType",
+          "_id": "type-string",
+          "_parent": {
+            "$ref": "T1"
+          },
+          "name": "String"
+        },
+        {
+          "_type": "UMLArtifact",
+          "_id": "T2",
+          "_parent": {
+            "$ref": "T1"
+          },
+          "name": "CodeReview",
+          "stereotype": {
+            "$ref": "pBR06tam4Vx32TRBmfrF"
+          },
+          "tags": [
+            {
+              "_type": "Tag",
+              "_id": "T3",
+              "_parent": {
+                "$ref": "T2"
+              },
+              "name": "intent",
+              "kind": "string",
+              "value": "Guide a code review."
+            },
+            {
+              "_type": "Tag",
+              "_id": "T4",
+              "_parent": {
+                "$ref": "T2"
+              },
+              "name": "declaresInputs",
+              "kind": "boolean",
+              "checked": true
+            }
+          ],
+          "ownedElements": [],
+          "attributes": [
+            {
+              "_type": "UMLAttribute",
+              "_id": "attr-taskId",
+              "_parent": {
+                "$ref": "T2"
+              },
+              "name": "taskId",
+              "multiplicity": "1",
+              "type": {
+                "$ref": "type-string"
+              }
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "attr-diff",
+              "_parent": {
+                "$ref": "T2"
+              },
+              "name": "diff",
+              "multiplicity": "0..1",
+              "type": {
+                "$ref": "type-string"
+              }
+            }
+          ]
+        },
+        {
+          "_type": "UMLArtifact",
+          "_id": "T5",
+          "_parent": {
+            "$ref": "T1"
+          },
+          "name": "EmptyPrompt",
+          "stereotype": {
+            "$ref": "pBR06tam4Vx32TRBmfrF"
+          },
+          "tags": [
+            {
+              "_type": "Tag",
+              "_id": "T6",
+              "_parent": {
+                "$ref": "T5"
+              },
+              "name": "intent",
+              "kind": "string",
+              "value": "Show an explicit empty contract."
+            },
+            {
+              "_type": "Tag",
+              "_id": "T7",
+              "_parent": {
+                "$ref": "T5"
+              },
+              "name": "declaresInputs",
+              "kind": "boolean",
+              "checked": true
+            }
+          ],
+          "ownedElements": []
+        },
+        {
+          "_type": "UMLArtifact",
+          "_id": "T8",
+          "_parent": {
+            "$ref": "T1"
+          },
+          "name": "LegacyPrompt",
+          "stereotype": {
+            "$ref": "pBR06tam4Vx32TRBmfrF"
+          },
+          "tags": [
+            {
+              "_type": "Tag",
+              "_id": "T9",
+              "_parent": {
+                "$ref": "T8"
+              },
+              "name": "intent",
+              "kind": "string",
+              "value": "Show a plain UML attribute with inputs undeclared."
+            }
+          ],
+          "ownedElements": [],
+          "attributes": [
+            {
+              "_type": "UMLAttribute",
+              "_id": "attr-legacyProperty",
+              "_parent": {
+                "$ref": "T8"
+              },
+              "name": "legacyProperty"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -33,4 +33,4 @@ Each part was built by hand in StarUML 7.0.0 during the corresponding stage, sta
 
 ## Other example files
 
-The reference model above declares the current language version and is the recommended starting point. The six other `.mdj` files are generic regression fixtures. They carry a pre-versioning warning (`VR-V001`). `support-workflow.mdj` also demonstrates unbound partitions (`WF-V001`), and `ownership-leak-experiment.mdj` demonstrates invalid interaction ownership (`IN-V001`, `IN-V002`).
+The reference model above declares the historical language version `0.1.0-alpha` and remains readable. The [Prompt inputs example](../prompt-inputs/README.md) demonstrates `0.1.0-alpha.2`. Other older `.mdj` fixtures may carry a pre-versioning warning (`VR-V001`). `support-workflow.mdj` also demonstrates unbound partitions (`WF-V001`), and `ownership-leak-experiment.mdj` demonstrates invalid interaction ownership (`IN-V001`, `IN-V002`).

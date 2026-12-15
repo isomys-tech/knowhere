@@ -2,7 +2,7 @@
 
 StarUML 7 extension implementing the Knowhere modelling language. The canonical semantics live in [`/specs`](../specs). This extension only implements them.
 
-Package: `ppbarzin.knowhere` · Extension version: 0.3.0 (alpha) · Implements Knowhere language 0.1.0-alpha · Targets StarUML 7.x
+Package: `ppbarzin.knowhere` · Extension version: 0.4.0 (alpha) · Implements Knowhere language 0.1.0-alpha.2 and reads 0.1.0-alpha · Targets StarUML 7.x
 
 The **extension version** identifies this tooling build. The **language version** identifies the semantic contract a model conforms to; it is declared by the model itself (Knowhere profile tag `languageVersion`) and defined in `lib/definitions.js` (`LANGUAGE_VERSION`).
 
@@ -32,6 +32,10 @@ Use StarUML 7.x and follow the [installation guide](../docs/en/getting-started.m
 
 The menu is **Tools > Knowhere**. The diagram context menu has **Edit Knowhere Properties…**, **Add Knowhere Policy**, **Set Partition Element…** and **Set Output Template…**.
 
+On diagrams, label display shows `«Tool»` and `«Prompt»` for their Knowhere stereotypes. Policy notes show the name alongside the specification. Tool operations are hidden by default on new views. Select a Tool view and clear **Suppress Operations** in its style settings to display them.
+
+A Prompt can declare an [input contract](../specs/30-artifacts/prompt.md). Enable **Declare Prompt inputs** in **Edit Knowhere Properties…**, then choose **Add Prompt Parameter…**. Style settings control the native **Suppress Attributes** and **Show Multiplicity** options. The [example model](../examples/prompt-inputs/README.md) includes required, optional, empty and undeclared cases.
+
 ## Single source of implementation
 
 `lib/definitions.js` is the only place where concepts, stereotypes, metaclasses, properties and values are listed. It is derived from `/specs`, and `tests/knowhere.test.js` fails if it drifts from them. Regenerate the derived files after editing it:
@@ -44,7 +48,8 @@ node tools/build-profile.js && node tools/build-toolbox.js
 
 ```bash
 npm test                                   # node --test, no dependency (includes the end-to-end acceptance contract)
-node tools/mdj-inspect.js <model.mdj>      # semantic summary + validation of a saved model
+node tools/mdj-inspect.js <model.mdj>      # semantic summary and validation of a saved model
+node tools/mdj-inspect.js --qualify <model.mdj>  # require a supported version and no validation errors
 ```
 
 ## Manual verification in StarUML

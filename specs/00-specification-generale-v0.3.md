@@ -1,6 +1,6 @@
 # Knowhere — Spécification générale
 
-**Statut :** Alpha — approuvé pour Knowhere 0.1.0-alpha, à l'exception des éléments explicitement marqués « proposé »  
+**Statut :** Alpha — approuvé pour Knowhere 0.1.0-alpha.2, à l'exception des éléments explicitement marqués « proposé »\
 **Version :** 0.3  
 **Langue de référence :** Français  
 **Projet :** Knowhere  
@@ -518,8 +518,10 @@ Elle suit le format de version sémantique (`MAJEUR.MINEUR.CORRECTIF`, avec un s
 Version courante du langage :
 
 ```text
-0.1.0-alpha
+0.1.0-alpha.2
 ```
+
+La version `0.1.0-alpha.2` ajoute [PR-004](30-artifacts/prompt.md). Les règles de `0.1.0-alpha` restent applicables aux autres concepts. Le lecteur prend en charge les deux versions. Un contrat d’entrée Prompt actif exige `0.1.0-alpha.2`, même lorsque son contrat est vide. Un modèle historique garde son profil déclaré. Son auteur peut déclarer explicitement la nouvelle version après revue et validation.
 
 ### 14.2 Déclaration par le modèle
 
@@ -546,11 +548,11 @@ Un outil NE DOIT PAS ajouter ou modifier la version déclarée d'un modèle exis
 
 #### VR-V001 — Modèle non versionné
 
-Un profil Knowhere qui ne déclare pas de version de langage produit un **avertissement**.
+Un profil Knowhere sans déclaration de version valide et non ambiguë produit un **avertissement**. La déclaration prend la forme d’un unique Tag `languageVersion` de type chaîne.
 
 #### VR-V002 — Version inconnue de l'outil
 
-Une version de langage déclarée différente de celle que l'outil implémente produit un **avertissement**.
+Une version de langage déclarée hors de l’ensemble des versions prises en charge produit un **avertissement**. La qualification exige un profil Knowhere unique, une version prise en charge et un lecteur capable d’interpréter les obligations du modèle. Consulter les diagnostics et le résultat explicite de qualification de l’inspecteur. Un statut de sortie nul en mode inspection ordinaire ne suffit pas.
 
 ### 14.4 Décisions
 
@@ -566,7 +568,7 @@ Une version de langage déclarée différente de celle que l'outil implémente p
 
 **Statut : PROPOSÉ** — valeur provisoire, à confirmer par les Gardiens avant toute publication
 
-Le mécanisme de migration entre versions du langage reste à définir lorsqu'une deuxième version existera.
+**Version suivante approuvée par PBA.** `0.1.0-alpha.2` identifie PR-004. La coexistence avec `0.1.0-alpha` repose sur la lecture des deux versions et une déclaration explicite pour les modèles adoptant PR-004. Aucune migration automatique n’est appliquée.
 
 ---
 

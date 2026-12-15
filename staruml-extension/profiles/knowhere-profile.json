@@ -12,7 +12,7 @@
       },
       "name": "languageVersion",
       "kind": "string",
-      "value": "0.1.0-alpha"
+      "value": "0.1.0-alpha.2"
     }
   ],
   "ownedElements": [
@@ -375,7 +375,7 @@
         "$ref": "Dwh/s5kkDFUG0rej7OVM"
       },
       "name": "Prompt",
-      "documentation": "Knowhere concept 'prompt' (specs/30-artifacts/prompt.md).",
+      "documentation": "Knowhere concept 'prompt' (specs/30-artifacts/prompt.md). Optional input contract: instance Boolean Tag declaresInputs and owned UML attributes (PR-004).",
       "ownedElements": [
         {
           "_type": "UMLExtension",

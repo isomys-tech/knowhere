@@ -24,6 +24,10 @@ function makeModel () {
       const e = { _type: opts.umlType || c.metaclass, _id: nid(), _parent: { $ref: owner._id }, name, stereotype: { $ref: st(c.stereotype)._id }, tags: [], ownedElements: [] }
       for (const p of c.properties) {
         if (p.type === 'uml') { e[p.name] = values[p.name] || ''; continue }
+        if (p.type === 'boolean') {
+          if (p.name in values) e.tags.push({ _type: 'Tag', _id: nid(), _parent: { $ref: e._id }, name: p.name, kind: 'boolean', checked: values[p.name] })
+          continue
+        }
         e.tags.push({ _type: 'Tag', _id: nid(), _parent: { $ref: e._id }, name: p.name, kind: p.type === 'enum' ? 'enum' : 'string', value: values[p.name] || '', ...(p.type === 'enum' ? { options: p.values.join('\n') } : {}) })
       }
       if (opts.constrained) e.constrainedElements = opts.constrained.map(x => ({ $ref: x._id }))

@@ -16,17 +16,21 @@ const PROFILE_NAME = 'Knowhere'
 // Knowhere profile of a model (specs/00-specification-generale §14, VR-001).
 // Distinct from the extension version (package.json) and the StarUML version.
 // Provisional value pending Guardian confirmation (VR-003).
-const LANGUAGE_VERSION = '0.1.0-alpha'
+const LEGACY_LANGUAGE_VERSION = '0.1.0-alpha'
+const LANGUAGE_VERSION = '0.1.0-alpha.2'
+const SUPPORTED_LANGUAGE_VERSIONS = [LEGACY_LANGUAGE_VERSION, LANGUAGE_VERSION]
 const LANGUAGE_VERSION_TAG = 'languageVersion'
 
 // Expected deliverable of a UML Action: a Tag of kind 'reference' to a
 // «Template» (specs/45-mappings-uml/workflow.md §5.1, WF-009).
 const OUTPUT_TEMPLATE_TAG = 'outputTemplate'
+const PROMPT_INPUTS_TAG = 'declaresInputs'
 // Section headings of a «Template» documentation (specs/30-artifacts/template.md, TE-003).
 const TEMPLATE_SECTIONS = ['## Template', '## Placeholders']
 
 // Property types: 'string' (TK_STRING), 'enum' (TK_ENUM, single value),
 // 'set' (TK_STRING, canonical comma-separated list, see lib/capabilities.js).
+// 'boolean' properties use the native Tag.checked value (TK_BOOLEAN).
 // 'uml' properties are carried by a native UML attribute, not by a Tag.
 const CONCEPTS = [
   {
@@ -121,7 +125,8 @@ const CONCEPTS = [
     id: 'prompt', label: 'Prompt', stereotype: 'Prompt', metaclass: 'UMLArtifact',
     spec: 'specs/30-artifacts/prompt.md', rules: { metaclass: 'PR-V001' },
     properties: [
-      { name: 'intent', type: 'string', required: true, multiline: true, rule: 'PR-V002' }
+      { name: 'intent', type: 'string', required: true, multiline: true, rule: 'PR-V002' },
+      { name: PROMPT_INPUTS_TAG, type: 'boolean', rule: 'PR-V003' }
     ]
   },
   {
@@ -180,4 +185,4 @@ function relationByStereotype (name) {
   return RELATIONS.find(r => r.stereotype === name) || null
 }
 
-module.exports = { PROFILE_NAME, LANGUAGE_VERSION, LANGUAGE_VERSION_TAG, OUTPUT_TEMPLATE_TAG, TEMPLATE_SECTIONS, CONCEPTS, RELATIONS, conceptById, conceptByStereotype, relationByStereotype }
+module.exports = { PROFILE_NAME, LANGUAGE_VERSION, LEGACY_LANGUAGE_VERSION, SUPPORTED_LANGUAGE_VERSIONS, LANGUAGE_VERSION_TAG, OUTPUT_TEMPLATE_TAG, PROMPT_INPUTS_TAG, TEMPLATE_SECTIONS, CONCEPTS, RELATIONS, conceptById, conceptByStereotype, relationByStereotype }

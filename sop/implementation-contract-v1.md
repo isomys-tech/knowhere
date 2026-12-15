@@ -1,6 +1,6 @@
 # Contrat d’implémentation Knowhere v1
 
-**Version du contrat** `1.0` · **Version du langage compatible** `0.1.0-alpha`
+**Version du contrat** `1.0` · **Version du langage compatible** `0.1.0-alpha.2` et `0.1.0-alpha`
 
 Ce contrat fixe les obligations communes de construction et de preuve. La [procédure d’implémentation](knowhere-implementation-workflow.md) prescrit leur ordre d’application. Les [spécifications](../specs/) définissent la sémantique du langage. Le modèle validé et les décisions approuvées par l’autorité compétente définissent l’architecture propre au système. Consulter le [Manuel IA](../ai-manual/fr/README.md) correspondant à la version du modèle. En cas d’écart entre ces sources, appliquer la priorité prévue par la gouvernance Knowhere et soumettre toute contradiction architecturale à l’autorité compétente.
 
@@ -22,6 +22,14 @@ Viser une implémentation complète exploitable en production. Une réduction à
 - **Tools et données** — Préserver les références et contrats d’opérations explicites, les permissions et les restrictions de données. Le fournisseur d’un Tool et le recours à MCP restent libres lorsqu’ils ne sont pas imposés. Respecter la différence entre connaissance officielle, mémoire active, données d’exploitation et preuves. Protéger les secrets, l’isolation des espaces et la provenance des entrées.
 - **Activities et livrables** — Préserver les partitions responsables, subactivities, appels, gardes, boucles et synchronisations selon la version Knowhere. Suivre la référence `outputTemplate` quand elle existe et vérifier le livrable effectivement émis. Un Template définit le livrable, tandis que le contrat d’exécution relie les faits et décisions aux gardes.
 - **Autorisations et effets externes** — Vérifier l’autorité, l’objet exact, la décision et sa portée au point d’effet. Si une réponse est perdue, distinguer effet confirmé, effet absent et résultat inconnu. Réconcilier avant rejeu lorsqu’il existe une incertitude sur l’état réel. Identifier les tentatives et reçus avec assez de contexte pour empêcher de confondre deux objets, décisions ou exécutions. Choisir les clés, retries et la persistance selon le risque et les garanties du fournisseur.
+
+### Contrats d’entrée des Prompts (PR-004)
+
+Pour un Prompt qui déclare un contrat en `0.1.0-alpha.2`, consommer les attributs UML du modèle ou le tableau ordonné `inputParameters` d’un [inspecteur compatible PR-004](../ai-manual/fr/mdj-encoding.md#contrat-dentrée-du-prompt-pr-004). Préserver les identifiants UML dans la traçabilité et respecter le nom, le type et le caractère obligatoire de chaque entrée. Une liste vide représente un contrat explicitement vide. Pour un marqueur absent ou faux, Knowhere laisse les entrées au choix de l’implémentation et les attributs UML historiques conservent leur sens.
+
+Épingler dans le handoff la révision de l’inspecteur, des spécifications et du Manuel IA qui prend en charge PR-004. Un lecteur antérieur peut accepter le profil `0.1.0-alpha` et omettre la liste. En présence d’un contrat déclaré dans le modèle, une sortie sans `inputParameters` ne constitue pas une preuve de conformité. Pour qualifier le contrat, exécuter `mdj-inspect.js --qualify`, vérifier `qualification.accepted: true` et examiner les diagnostics. Une version inconnue ou un lecteur sans prise en charge PR-004 bloque le périmètre concerné, quel que soit le code de sortie d’un ancien lecteur.
+
+Respecter le corps exact lorsqu’il est imposé. À défaut, l’Implementation AI peut produire le texte à partir de l’intention du Prompt et de ses entrées. Si le texte fourni emploie la notation Jinja, en préserver le comportement avec une matérialisation compatible. Le choix du moteur de rendu et du Target Runtime reste libre dans les contraintes du modèle.
 
 ## Résultats, décisions et gardes exécutables
 

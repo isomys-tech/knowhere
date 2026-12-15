@@ -4,6 +4,8 @@
 
 This guide takes you from installation to a saved, validated Knowhere model. It takes about 15 minutes. For the meaning of each element, see [Static modelling](static-modeling.md).
 
+See the [glossary](glossary.md) for the terms and properties used in the interface.
+
 ## 1. Install the extension
 
 Use **StarUML 7.x** and a local copy of this repository. Open your user extension directory for your operating system:

@@ -2,7 +2,7 @@
   "name": "ppbarzin.knowhere",
   "title": "Knowhere",
   "description": "Knowhere modelling language for AI and agentic system architectures (UML profile, toolbox, property editing, validation) - alpha.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": {
     "name": "Pierre-Philippe Barzin"
   },

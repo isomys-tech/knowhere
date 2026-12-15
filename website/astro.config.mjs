@@ -35,7 +35,8 @@ export default defineConfig({
             { slug: 'guide/interactions' },
             { slug: 'guide/workflows' },
             { slug: 'guide/state-machines' },
-            { slug: 'guide/deployment' }
+            { slug: 'guide/deployment' },
+            { slug: 'guide/glossary' }
           ]
         },
         {

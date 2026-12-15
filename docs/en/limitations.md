@@ -2,7 +2,7 @@
 
 **English** · [Français](../fr/limitations.md)
 
-Knowhere 0.1.0-alpha deliberately leaves the following out. These are known gaps, not hidden ones. Each item refers to the specification that defers it.
+Knowhere 0.1.0-alpha.2 deliberately leaves the following out. These are known gaps, not hidden ones. Each item refers to the specification that defers it.
 
 ## Behaviour
 
@@ -22,10 +22,12 @@ Knowhere 0.1.0-alpha deliberately leaves the following out. These are known gaps
 
 ## Versioning
 
-- **Version number.** The language version `0.1.0-alpha` is provisional (`VR-003`).
+- **Language version.** `0.1.0-alpha.2` identifies Prompt input contracts. The reader accepts `0.1.0-alpha` for historical models without an active contract.
 - **Migration.** No migration exists between language versions yet. Models saved before versioning are reported as unversioned (`VR-V001`). Their author can declare the version with **Tools > Knowhere > Declare Language Version...** once the model conforms.
 
-## Tooling
+## Diagrams and tooling
+
+- **Diagram lifecycle.** Diagram statuses are deferred. The approved model scope comes from the validated baseline and handoff.
 
 - **StarUML.**
   - Validation in StarUML's own panel runs only on open / save; use **Tools > Knowhere > Validate Knowhere Model** at any time.

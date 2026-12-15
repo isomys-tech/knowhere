@@ -8,7 +8,7 @@ The canonical definition of the language is [`/specs`](../../specs). This manual
 
 ## Current coverage
 
-Knowhere language **0.1.0-alpha** (provisional pending Guardian confirmation), as implemented by the StarUML extension `ppbarzin.knowhere` 0.3.0. It covers:
+Knowhere language **0.1.0-alpha.2**, with read support for **0.1.0-alpha**, as implemented by the StarUML extension `ppbarzin.knowhere` 0.4.0. It covers:
 
 - the static (structural) architecture;
 - linear interaction scenarios (Sequence Diagrams);
@@ -41,7 +41,7 @@ Deliberate gaps are listed in [`docs/limitations.md`](../../docs/en/limitations.
 ## Verification utility
 
 ```bash
-node staruml-extension/tools/mdj-inspect.js <model.mdj>
+node staruml-extension/tools/mdj-inspect.js --qualify <model.mdj>
 ```
 
 It prints a deterministic JSON summary of a saved model: elements, properties, relations, Policy scope, interactions with ordered messages, workflows with responsible elements, state machines with their subject, deployments with their level, and validation findings. [`examples/acceptance/`](../../examples/acceptance/README.md) contains the end-to-end acceptance model (structure, interaction, workflow, lifecycle, deployment) and its output.

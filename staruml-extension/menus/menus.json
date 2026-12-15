@@ -8,6 +8,7 @@
           "id": "tools.knowhere",
           "submenu": [
             { "label": "Edit Knowhere Properties...", "id": "tools.knowhere.edit-properties", "command": "knowhere:edit-properties" },
+            { "label": "Add Prompt Parameter...", "id": "tools.knowhere.add-prompt-parameter", "command": "knowhere:add-prompt-parameter" },
             { "label": "Add Policy to Selected Element", "id": "tools.knowhere.add-policy", "command": "knowhere:add-policy" },
             { "label": "Set Policy Scope from Selection", "id": "tools.knowhere.set-policy-scope", "command": "knowhere:set-policy-scope" },
             { "label": "Set Partition Element...", "id": "tools.knowhere.set-partition-element", "command": "knowhere:set-partition-element" },
@@ -28,6 +29,7 @@
     "#diagram-canvas": [
       { "type": "separator" },
       { "label": "Edit Knowhere Properties...", "id": "knowhere.ctx.edit-properties", "command": "knowhere:edit-properties" },
+      { "label": "Add Prompt Parameter...", "id": "knowhere.ctx.add-prompt-parameter", "command": "knowhere:add-prompt-parameter" },
       { "label": "Add Knowhere Policy", "id": "knowhere.ctx.add-policy", "command": "knowhere:add-policy" },
       { "label": "Set Partition Element...", "id": "knowhere.ctx.set-partition-element", "command": "knowhere:set-partition-element" },
       { "label": "Set Output Template...", "id": "knowhere.ctx.set-output-template", "command": "knowhere:set-output-template" }

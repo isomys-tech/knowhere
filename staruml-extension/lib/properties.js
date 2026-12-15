@@ -18,9 +18,10 @@ function setProperty (elem, prop, value) {
     return
   }
   const tag = mu.findTag(elem, prop.name)
+  const field = prop.type === 'boolean' ? 'checked' : 'value'
   if (tag) {
-    if (tag.value !== value) app.engine.setProperty(tag, 'value', value)
-  } else if (value !== '') {
+    if (tag[field] !== value) app.engine.setProperty(tag, field, value)
+  } else if (value !== '' && value !== false) {
     // engine.addItem does not register new objects: use the factory (documented pattern).
     const template = newTag(elem, prop)
     app.factory.createModel({
@@ -31,7 +32,7 @@ function setProperty (elem, prop, value) {
         t.name = template.name
         t.kind = template.kind
         t.options = template.options
-        t.value = value
+        t[field] = value
       }
     })
   }
@@ -44,6 +45,10 @@ function esc (s) {
 function fieldHtml (prop, value, i) {
   const label = `<label style="display:block;font-weight:bold;margin-top:8px">${esc(prop.name)}${prop.required ? ' *' : ''}</label>`
   const id = `kh-field-${i}`
+  if (prop.type === 'boolean') {
+    return `<label style="display:block;margin-top:8px"><input type="checkbox" id="${id}"${value === true ? ' checked' : ''}> Declare Prompt inputs</label>
+      <p>Enabling this makes all directly owned UML attributes inputs. Disabling it keeps the attributes. Use the view’s Suppress Attributes setting to control their display.</p>`
+  }
   if (prop.type === 'enum') {
     const opts = ['', ...prop.values].map(v => `<option value="${esc(v)}"${v === value ? ' selected' : ''}>${v === '' ? '(not set)' : esc(v)}</option>`).join('')
     return label + `<select id="${id}" style="width:100%">${opts}</select>`
@@ -61,6 +66,7 @@ function fieldHtml (prop, value, i) {
 
 function readField ($dlg, prop, i) {
   const id = `kh-field-${i}`
+  if (prop.type === 'boolean') return $dlg.find(`#${id}`).is(':checked')
   if (prop.type === 'set') {
     const selected = prop.values.filter((v, j) => $dlg.find(`#${id}-${j}`).is(':checked'))
     return caps.serialize(selected, prop.values)
@@ -116,7 +122,8 @@ async function editSelected () {
     app.dialogs.showInfoDialog(`«${concept.stereotype}» has no Knowhere properties.`)
     return
   }
-  const body = props.map((p, i) => fieldHtml(p, mu.propertyValue(elem, p), i)).join('')
+  const initial = props.map(p => mu.propertyValue(elem, p))
+  const body = props.map((p, i) => fieldHtml(p, initial[i], i)).join('')
   const template = `<div class="dialog modal" data-title="Knowhere — ${esc(concept.label)}: ${esc(elem.name)}">
     <div class="dialog-body" style="width:520px;max-height:70vh;overflow:auto">${body}
       <p style="opacity:.7;margin-top:10px">* required. Empty = not set (free implementation choice).</p></div>
@@ -130,7 +137,10 @@ async function editSelected () {
   })
   const { buttonId } = await dlg.getPromise()
   if (buttonId !== 'ok' || !values) return
-  props.forEach((p, i) => setProperty(elem, p, values[i]))
+  props.forEach((p, i) => {
+    if (p.type === 'boolean' && values[i] === (initial[i] === true)) return
+    setProperty(elem, p, values[i])
+  })
 }
 
 module.exports = { setProperty, editSelected }

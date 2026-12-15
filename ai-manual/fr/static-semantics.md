@@ -43,7 +43,7 @@ Chaque élément est identifié par sa métaclasse UML **et** son stéréotype K
 | Router | Composant identifiable dont la responsabilité principale est de sélectionner une destination ou un chemin (`RO-001`) | Component `«Router»` | `mission` string M |
 | Orchestrator | Composant d'exécution coordonnant plusieurs composants, étapes ou workflows (`OR-001`) | Component `«Orchestrator»` | `mission` string M |
 | Human | Personne ou rôle humain (`HU-001`) | Actor `«Human»` | aucune (`HU-002`) |
-| Prompt | Artefact d'instruction doté d'une identité architecturale ; son texte final n'est pas requis (`PR-002`, `PR-003`) | Artifact `«Prompt»` (`PR-001`) | `intent` string M |
+| Prompt | Artefact d'instruction doté d'une identité architecturale ; son texte final n'est pas requis (`PR-002`, `PR-003`) | Artifact `«Prompt»` (`PR-001`) | `intent` string M, `declaresInputs` booléen O (`PR-004`) |
 | Template | Contrat de sortie : la structure d'un livrable, et NON un prompt comportemental (`TE-002`). Son contenu est la `documentation` UML, en deux sections qui commencent par les lignes exactes `## Template` (structure avec des `{{placeholder}}`) et `## Placeholders` (signification de chaque placeholder : obligatoire ou facultatif, contraintes) (`TE-003`). Il est référencé par `Action.outputTemplate` (workflow-semantics §2.1). | Artifact `«Template»` (`TE-001`) | `documentation` (UML) M |
 | Policy | Règle normative nommée et réutilisable ; une contrainte, jamais une préférence (`PO-003`) | Constraint `«Policy»` (`PO-001`) | règle = `specification` UML M (`PO-002`) ; `category` enum O {security, privacy, safety, compliance, data, performance, availability, cost, business, other} (`CO-006`) ; `verification` string O (`CO-007`) |
 | Runtime | Environnement d'exécution logiciel (`RU-001`) | Node `«Runtime»` | `requirements` string O (`RU-002`) |
@@ -55,6 +55,8 @@ Règles d'interprétation :
 - `provider` et `model` ne sont PAS des propriétés de l'Agent (`AG-005`). Un Agent sans relation vers un Model laisse le choix du Model libre (`AG-008`).
 - Un Router ou un Orchestrator qui satisfait pleinement la définition d'Agent DEVRAIT être modélisé comme un Agent (`RO-003`, `OR-003`). Une décision locale DEVRAIT être un Decision Node UML (`RO-002`). Une simple séquence d'étapes est une Activity UML (`OR-002`, `WF-001`).
 - Un Guardrail est le mécanisme et une Policy est la règle. Une Policy PEUT exister sans Guardrail (`GR-002`, `policy` §4).
+
+- Quand un Prompt déclare un contrat d’entrée en `0.1.0-alpha.2` (`PR-004`), l'implémentation DOIT respecter les noms, types primitifs et cardinalités déclarés. Un Prompt marqué et sans attribut a un contrat explicitement vide. Si le marqueur est absent ou faux, Knowhere laisse ce contrat au choix de l'implémentation. Le corps du Prompt est facultatif. La notation Jinja dans un corps fourni ne contraint pas le runtime cible.
 
 ## 3. Relations
 

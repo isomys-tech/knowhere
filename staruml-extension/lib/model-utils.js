@@ -59,6 +59,7 @@ function propertyValue (elem, prop) {
   }
   const tag = findTag(elem, prop.name)
   if (!tag) return ''
+  if (prop.type === 'boolean') return tag.kind === 'boolean' ? tag.checked === true : ''
   return typeof tag.value === 'string' ? tag.value : ''
 }
 
@@ -140,8 +141,10 @@ function templateSections (doc) {
 // Knowhere language version declared by a Knowhere profile (VR-001), or null.
 function languageVersion (profile) {
   if (!isKnowhereProfile(profile)) return null
-  const tag = findTag(profile, defs.LANGUAGE_VERSION_TAG)
-  return tag && typeof tag.value === 'string' && tag.value.trim() !== '' ? tag.value.trim() : null
+  const tags = (profile.tags || []).filter(tag => tag.name === defs.LANGUAGE_VERSION_TAG)
+  const [tag] = tags
+  if (tags.length !== 1 || typeName(tag) !== 'Tag' || tag.kind !== 'string') return null
+  return typeof tag.value === 'string' && tag.value.trim() !== '' ? tag.value.trim() : null
 }
 
 module.exports = {

@@ -3,6 +3,10 @@
   "private": true,
   "type": "module",
   "description": "Knowhere documentation website (Astro + Starlight, English and French). Content is generated from ../docs and ../ai-manual.",
+  "engines": {
+    "node": ">=22.23.4",
+    "npm": ">=9.6.5"
+  },
   "scripts": {
     "sync": "node scripts/sync-content.mjs",
     "dev": "node scripts/sync-content.mjs && astro dev",
@@ -11,6 +15,6 @@
   },
   "dependencies": {
     "@astrojs/starlight": "^0.42.6",
-    "astro": "^7.3.8"
+    "astro": "^7.5.1"
   }
 }

@@ -16,6 +16,8 @@ function newTag (owner, prop) {
   if (prop.type === 'enum') {
     tag.kind = type.Tag.TK_ENUM || 'enum'
     tag.options = prop.values.join('\n')
+  } else if (prop.type === 'boolean') {
+    tag.kind = type.Tag.TK_BOOLEAN || 'boolean'
   } else {
     tag.kind = type.Tag.TK_STRING || 'string'
   }
@@ -26,7 +28,7 @@ function newTag (owner, prop) {
 function initKnowhereModel (model, concept, st) {
   model.stereotype = st
   for (const prop of concept.properties) {
-    if (prop.type !== 'uml') model.tags.push(newTag(model, prop))
+    if (prop.type !== 'uml' && prop.type !== 'boolean') model.tags.push(newTag(model, prop))
   }
 }
 

@@ -2,11 +2,13 @@
 
 ## Modelling workflow — de l’intention au modèle implémentable
 
-**Statut :** Proposition de révision v5 — Knowhere `0.1.0-alpha`\
+**Statut :** Proposition de révision v5 — Knowhere `0.1.0-alpha.2`\
 **Mise à jour :** 19 novembre 2026\
 **Nature :** Méthodologie utilisateur. Ce document explique **dans quel ordre construire un modèle Knowhere**. Il ne remplace pas `/specs`, qui reste la Source of Truth sémantique.
 
 ---
+
+Le [glossaire Knowhere](../docs/fr/glossary.md) aide à interpréter les termes et propriétés employés dans cette procédure.
 
 ## 1. Objectif
 
@@ -713,25 +715,33 @@ Sinon, l'instruction est-elle stable et :
 → oui : créer probablement un «Prompt»
 ```
 
-### 3.9.6 Prompts paramétrables
+### 3.9.6 Déclarer les paramètres d’entrée d’un Prompt
 
-Knowhere `0.1.0-alpha` ne permet pas encore de déclarer explicitement les paramètres d’un `«Prompt»`.
+Utiliser StarUML 7.0.0 avec une extension Knowhere qui prend en charge [PR-004](../specs/30-artifacts/prompt.md). Un contrat actif exige `0.1.0-alpha.2`. Pour adopter PR-004 dans un modèle historique, revoir le modèle, confirmer explicitement **Tools > Knowhere > Declare Language Version…** et valider à nouveau.
 
-Par exemple, le langage ne permet pas aujourd’hui de modéliser nativement :
+1. Dans un diagramme de composants, créer un **Prompt** depuis la toolbox Knowhere et le nommer `RevueCode`.
+2. Sélectionner le Prompt. Ouvrir **Tools > Knowhere > Edit Knowhere Properties…**, renseigner `intent`, cocher **Declare Prompt inputs**, puis valider. Sur un Prompt existant, relire ses attributs avant d'activer le contrat. Tous les attributs UML directement possédés deviennent alors des entrées. Désactiver le contrat conserve ces attributs dans le modèle.
+3. Avec le Prompt sélectionné, ouvrir **Tools > Knowhere > Add Prompt Parameter…**. Renseigner **Name**, **Type** et **Multiplicity** pour chaque ligne ci-dessous. La commande crée un attribut UML natif et référence le type primitif UML correspondant. Les types disponibles sont `String`, `Integer` et `Boolean`.
 
-```
-«Prompt» RevueCode
+   | Name | Type | Multiplicity |
+   | --- | --- | --- |
+   | `taskId` | `String` | `1` |
+   | `acceptanceCriteria` | `String` | `1` |
+   | `diff` | `String` | `0..1` |
 
-inputs:
-- taskId
-- branch
-- acceptanceCriteria
-- diff
-```
+   `1` signifie qu'une valeur est obligatoire. `0..1` permet d'omettre l'entrée. Chaque nom doit être unique dans le Prompt.
+4. Pour modifier un paramètre, déplier le Prompt dans le **Model Explorer**, sélectionner son attribut et modifier `name`, `type` ou `multiplicity` dans le **Property Editor**. Pour `type`, sélectionner une référence vers un type primitif du modèle. Pour retirer une entrée, sélectionner son attribut dans le **Model Explorer** et utiliser **Edit > Delete From Model**.
+5. Pour visualiser les paramètres, sélectionner la vue du Prompt, décocher **Format > Suppress Attributes** et activer **Format > Show Multiplicity**. Cocher **Suppress Attributes** pour masquer le compartiment. Ce choix concerne la vue. Une nouvelle vue d'un Prompt qui déclare ses entrées affiche les attributs par défaut.
+6. Enregistrer le projet `.mdj`, le rouvrir et vérifier les attributs dans le **Model Explorer** et le compartiment dans le diagramme. Exécuter **Tools > Knowhere > Validate Knowhere Model**, résoudre les erreurs et examiner les avertissements.
+7. Depuis la racine du dépôt Knowhere, contrôler le fichier sauvegardé avec la révision de `mdj-inspect` qui prend en charge PR-004.
 
-Ne pas contourner cette limite en inventant des propriétés non définies par Knowhere.
+   ```bash
+   node staruml-extension/tools/mdj-inspect.js --qualify /chemin/vers/RevueCode.mdj
+   ```
 
-Si un prompt réutilisable nécessite des paramètres, conserver leur définition dans l’implémentation ou la documentation du prompt jusqu’à ce que le langage définisse éventuellement un mécanisme dédié.
+   Repérer `RevueCode` dans `elements`. Dans `inputParameters`, vérifier les trois entrées dans l’ordre, leurs identifiants UML, le type normalisé `string` et les valeurs `required` (`true`, `true`, `false`). Vérifier `qualification.accepted: true` et examiner `validation`. À la remise de la baseline, indiquer la révision de l’outillage et des références PR-004 utilisées.
+
+Avec **Declare Prompt inputs** activé et zéro attribut, l’inspection doit donner `inputParameters: []`. Si le marqueur est absent ou désactivé, la clé est omise et Knowhere n’impose aucun contrat d’entrée. Le corps du Prompt est facultatif. Pour la consommation du contrat, voir le [Manuel IA](../ai-manual/fr/mdj-encoding.md#contrat-dentrée-du-prompt-pr-004).
 
 ### 3.9.7 Bibliothèques de prompts comme source d’inspiration
 
@@ -1607,8 +1617,10 @@ uniquement lorsque cela est approprié.
 L’implémentation alpha actuelle utilise :
 
 ```text
-languageVersion = 0.1.0-alpha
+languageVersion = 0.1.0-alpha.2
 ```
+
+Les modèles historiques `0.1.0-alpha` restent utilisables. Garder leur version tant qu’ils n’adoptent pas de contrat d’entrée PR-004. La déclaration d’une nouvelle version reste une action de l’auteur, sans migration automatique.
 
 ---
 

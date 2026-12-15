@@ -35,7 +35,8 @@ function build () {
   }))
 
   const stereotypes = [
-    ...defs.CONCEPTS.map(c => ({ key: c.id, name: c.stereotype, metaclass: c.metaclass, doc: `Knowhere concept '${c.id}' (${c.spec}).` })),
+    ...defs.CONCEPTS.map(c => ({ key: c.id, name: c.stereotype, metaclass: c.metaclass, doc: `Knowhere concept '${c.id}' (${c.spec}).` +
+      (c.id === 'prompt' ? ' Optional input contract: instance Boolean Tag declaresInputs and owned UML attributes (PR-004).' : '') })),
     ...defs.RELATIONS.map(r => ({ key: 'relation:' + r.id, name: r.stereotype, metaclass: r.metaclass, doc: `Knowhere relation '${r.id}' (specs/60-relations/relations.md, ${r.decision}).` }))
   ]
   for (const s of stereotypes) {

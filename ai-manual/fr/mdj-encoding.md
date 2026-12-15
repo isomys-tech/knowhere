@@ -2,7 +2,7 @@
 
 [English](../en/mdj-encoding.md) · **Français**
 
-**Statut :** alpha · **S'applique à :** langage Knowhere 0.1.0-alpha, extension StarUML `ppbarzin.knowhere` 0.3.0, StarUML 7
+**Statut :** alpha · **S'applique à :** langage Knowhere 0.1.0-alpha.2 et 0.1.0-alpha, extension StarUML `ppbarzin.knowhere` 0.4.0, StarUML 7
 **Sémantique canonique :** `/specs` (ce chapitre définit uniquement la manière dont cette sémantique est encodée dans un `.mdj`).
 
 Ce chapitre indique à une IA d'implémentation comment retrouver de manière déterministe la sémantique Knowhere à partir d'un fichier de projet StarUML. La signification de chaque construction est définie dans [static-semantics.md](static-semantics.md).
@@ -22,7 +22,7 @@ Ce chapitre indique à une IA d'implémentation comment retrouver de manière d�
 - Le profil possède un `UMLStereotype` par concept et par relation Knowhere. Chaque stéréotype possède une `UMLExtension` dont la `target` est une `UMLMetaClass` nommant la métaclasse UML à laquelle le stéréotype s'applique.
 
 - **Version du langage** (`VR-001`) : le profil `Knowhere` porte un Tag `{"name": "languageVersion", "kind": "string", "value": "<version>"}`.
-  - Cette valeur est la version du langage Knowhere à laquelle le modèle se conforme, par exemple `0.1.0-alpha`. Ce n'est ni la version de l'extension ni la version de StarUML.
+  - Cette valeur est la version du langage Knowhere à laquelle le modèle se conforme, par exemple `0.1.0-alpha.2`. Ce n'est ni la version de l'extension ni la version de StarUML.
   - Lorsque le Tag est absent ou vide, le modèle est **non versionné** (il est antérieur à la version alpha). Une IA DOIT le signaler, et DOIT également signaler une version qu'elle ne connaît pas (`VR-V001`, `VR-V002`).
   - La version NE DOIT PAS être déduite des stéréotypes, du nom de fichier ou de l'outil.
 
@@ -67,6 +67,13 @@ Ce chapitre indique à une IA d'implémentation comment retrouver de manière d�
 
   Exemple : `text,reasoning,tool-calling`. Une chaîne vide signifie absente.
 - Le texte de la règle d'une `Policy` est l'attribut UML `specification` de la `UMLConstraint`, et non un Tag (PO-002, CO-003).
+
+### Contrat d'entrée du Prompt (`PR-004`)
+
+- Le Tag facultatif `declaresInputs` a pour `kind` la valeur `"boolean"`. Lire le champ natif `checked`. Un champ `checked` omis vaut faux. L'absence du Tag ou sa valeur fausse signifie que Knowhere n'impose aucun contrat d'entrée.
+- Lorsque `checked` est vrai, lire dans l'ordre les `UMLAttribute` directement possédés dans `UMLArtifact.attributes`. Résoudre chaque `type.$ref` vers un `UMLPrimitiveType` nommé `String`, `Integer` ou `Boolean`. `1`, `1..1` et la multiplicité implicite indiquent une entrée obligatoire, `0..1` une entrée facultative.
+- `mdj-inspect` expose le tableau ordonné `inputParameters` avec `id`, `name`, `type` (`string`, `integer`, `boolean`) et `required`. Le contrat explicitement vide donne `[]`. Sans contrat, la clé est absente. Résoudre les erreurs de validation du contrat avant consommation. Les vues n'interviennent pas dans cette lecture.
+- Un contrat actif exige `0.1.0-alpha.2` et un consommateur compatible PR-004. Le lecteur actuel signale `PR-V005` si la version ne permet pas le contrat. Un ancien inspecteur peut omettre la liste et renvoyer un code de sortie nul même s’il signale `VR-V002`. Pour le handoff, utiliser `mdj-inspect.js --qualify` avec une révision compatible, vérifier `qualification.accepted: true` et examiner les diagnostics.
 
 ## 5. Relations
 

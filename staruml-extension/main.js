@@ -6,12 +6,14 @@
  */
 const create = require('./lib/create')
 const properties = require('./lib/properties')
+const editPromptInputs = require('./lib/edit-prompt-inputs')
 const { runValidation } = require('./lib/validate-command')
 const { runSelfTest } = require('./lib/selftest')
 const { buildAcceptanceExample } = require('./lib/acceptance')
 const partition = require('./lib/partition')
 const outputTemplate = require('./lib/output-template')
 const stereotypeGuard = require('./lib/stereotype-guard')
+const viewPresentation = require('./lib/view-presentation')
 
 function report (name, e) {
   console.error(`[Knowhere] ${name} failed`, e)
@@ -37,6 +39,7 @@ function init () {
   app.commands.register('knowhere:add-policy', guard('add policy', create.addPolicyToSelection), 'Knowhere: Add Policy to Selected Element')
   app.commands.register('knowhere:set-policy-scope', guard('set policy scope', create.setPolicyScopeFromSelection), 'Knowhere: Set Policy Scope from Selection')
   app.commands.register('knowhere:edit-properties', guard('edit properties', properties.editSelected), 'Knowhere: Edit Knowhere Properties')
+  app.commands.register('knowhere:add-prompt-parameter', guard('add prompt parameter', editPromptInputs.addSelected), 'Knowhere: Add Prompt Parameter')
   app.commands.register('knowhere:set-partition-element', guard('set partition element', partition.setPartitionElement), 'Knowhere: Set Partition Element')
   app.commands.register('knowhere:set-output-template', guard('set output template', outputTemplate.setOutputTemplateCommand), 'Knowhere: Set Output Template')
   app.commands.register('knowhere:clear-output-template', guard('clear output template', outputTemplate.clearOutputTemplateCommand), 'Knowhere: Clear Output Template')
@@ -46,6 +49,7 @@ function init () {
   app.commands.register('knowhere:self-test', guard('self-test', runSelfTest), 'Knowhere: Run Self-Test')
   app.commands.register('knowhere:build-acceptance', guard('build acceptance example', buildAcceptanceExample), 'Knowhere: Build Acceptance Example')
   stereotypeGuard.install()
+  viewPresentation.install(type)
   console.log('[Knowhere] extension loaded')
 }
 

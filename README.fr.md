@@ -1,6 +1,6 @@
 # Knowhere
 
-**Alpha** · [Licence MIT](LICENSE)
+**Alpha** · [Licence MIT](LICENSE) · [Journal des changements](CHANGELOG.md)
 
 [English](README.md) · **Français**
 
@@ -18,12 +18,14 @@ En **ingénierie système basée sur les modèles (MBSE)**, les modèles servent
 
 ![Structure du système de support générique Knowhere](docs/assets/support-architecture.svg)
 
-- [Installation et premier modèle](docs/fr/getting-started.md)
+- [Installation et premier modèle](docs/fr/getting-started.md) et [glossaire](docs/fr/glossary.md)
 - [Exemple de support client](examples/acceptance/README.md)
 - [Spécifications du langage](specs/00-specification-generale-v0.3.md) et [Manuel IA](ai-manual/fr/README.md)
 - [Procédure de modélisation](sop/knowhere-modelling-workflow.md) et [procédure d’implémentation](sop/knowhere-implementation-workflow.md)
 
-L’extension 0.3.0 cible StarUML 7.x et prend en charge le langage 0.1.0-alpha. Le framework est actuellement utilisé sur un projet logiciel réel dans le cadre d’une campagne de dogfooding. Consultez les [limites de l’alpha](docs/fr/limitations.md), les [consignes de contribution](CONTRIBUTING.md) et les [notices](NOTICE.md).
+L’extension 0.4.0 cible StarUML 7.x et prend en charge le langage **0.1.0-alpha.2** et les modèles historiques **0.1.0-alpha** sans contrat d’entrée Prompt actif. Knowhere fournit la modélisation, la validation, l’inspection et le cadre de qualification à partir du modèle. L’exécution des agents et la génération automatique de code restent hors du périmètre de l’Alpha. Consultez les [limites de l’alpha](docs/fr/limitations.md), les [consignes de contribution](CONTRIBUTING.md) et les [notices](NOTICE.md).
+
+Pour construire le site documentaire statique bilingue, utiliser Node.js 22.23.4 ou ultérieur et npm 9.6.5 ou ultérieur. Depuis la racine du dépôt, exécuter `cd website && npm ci && npm run build`. Le résultat se trouve dans `website/dist/`.
 
 ## Retours et échanges techniques
 

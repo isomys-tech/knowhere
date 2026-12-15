@@ -2,7 +2,7 @@
 /*
  * mdj-inspect — prove that a StarUML .mdj carries the Knowhere semantics.
  *
- *   node tools/mdj-inspect.js <file.mdj>
+ *   node tools/mdj-inspect.js [--qualify] <file.mdj>
  *
  * Prints a deterministic JSON summary (sorted) of what an implementation AI
  * can recover from the file: Knowhere profile identity, elements (stereotype,
@@ -33,6 +33,7 @@ const path = require('path')
 const { loadFile, loadJson } = require('./mdj-loader')
 const defs = require('../lib/definitions')
 const mu = require('../lib/model-utils')
+const inputs = require('../lib/prompt-inputs')
 const caps = require('../lib/capabilities')
 const { validate } = require('../lib/rules')
 const { ACTION_TYPES, createContext, graphOf } = require('../lib/activity-graph')
@@ -285,6 +286,7 @@ function inspect (model) {
         properties[p.name] = p.type === 'set' ? caps.parse(v, p.values).values : v
       }
       const item = { concept: c.id, stereotype: c.stereotype, umlType: e._type, name: e.name || null, id: e._id, owner: ref(e._parent), properties }
+      if (inputs.declaresInputs(e)) item.inputParameters = inputs.inspectInputs(e).parameters
       if (c.id === 'policy') {
         const explicit = (e.constrainedElements || []).map(ref)
         item.scope = explicit.length > 0 ? { source: 'constrainedElements', elements: explicit } : { source: 'owner (SB-2 fallback)', elements: [ref(e._parent)] }
@@ -339,15 +341,30 @@ function inspect (model) {
 }
 
 if (require.main === module) {
-  const file = process.argv[2]
-  if (!file) {
-    console.error('usage: node tools/mdj-inspect.js <file.mdj>')
+  const args = process.argv.slice(2)
+  const qualify = args[0] === '--qualify'
+  const [file] = qualify ? args.slice(1) : args
+  if (!file || file.startsWith('--') || args.length !== (qualify ? 2 : 1)) {
+    console.error('usage: node tools/mdj-inspect.js [--qualify] <file.mdj>')
     process.exit(2)
   }
-  const out = inspect(loadFile(path.resolve(file)))
+
+  const model = loadFile(path.resolve(file))
+  const out = inspect(model)
+  if (qualify) {
+    const reasons = []
+    const profileCount = model.elements.filter(mu.isKnowhereProfile).length
+    if (profileCount !== 1) reasons.push('Expected exactly one Knowhere profile.')
+    if (!defs.SUPPORTED_LANGUAGE_VERSIONS.includes(out.language.version)) {
+      reasons.push('The declared Knowhere language version is missing or unsupported.')
+    }
+    if (out.counts.errors > 0) reasons.push('The model has validation errors.')
+    out.qualification = { accepted: reasons.length === 0, reasons }
+  }
+
   console.log(JSON.stringify(out, null, 2))
   // Let stdout drain when an implementation tool consumes a large export via a pipe.
-  process.exitCode = out.counts.errors > 0 ? 1 : 0
+  process.exitCode = out.counts.errors > 0 || out.qualification?.accepted === false ? 1 : 0
 }
 
 module.exports = { inspect, relationKind, loadJson }

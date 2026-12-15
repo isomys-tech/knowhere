@@ -15,7 +15,7 @@ test('acceptance model: one .mdj recovers version, static, interaction, workflow
   const out = load()
 
   // Language version (VR-001) and profile identity.
-  assert.deepEqual(out.language, { name: 'Knowhere', version: defs.LANGUAGE_VERSION })
+  assert.deepEqual(out.language, { name: 'Knowhere', version: defs.LEGACY_LANGUAGE_VERSION })
   assert.equal(out.profile.name, 'Knowhere')
   // The file was saved before «Template» existed: its embedded profile keeps
   // the stereotypes of that time, all present in the current profile with the

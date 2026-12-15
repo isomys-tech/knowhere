@@ -1,6 +1,6 @@
 # Knowhere
 
-**Alpha** · [MIT License](LICENSE)
+**Alpha** · [MIT License](LICENSE) · [Changelog](CHANGELOG.md)
 
 **English** · [Français](README.fr.md)
 
@@ -35,18 +35,20 @@ In **Model-Based Systems Engineering (MBSE)**, engineers use models to support r
 Use Node.js 22 LTS for the command-line tools. From the repository root:
 
 ```sh
-node staruml-extension/tools/mdj-inspect.js examples/acceptance/knowhere-acceptance.mdj
+node staruml-extension/tools/mdj-inspect.js --qualify examples/prompt-inputs/prompt-inputs.mdj
 npm --prefix staruml-extension test
 node --test tools/implementation-gate.test.js
 ```
 
 ## Alpha status and roadmap
 
-The extension is **0.3.0**. Models declare language version **0.1.0-alpha**, a provisional identifier. The canonical specification documents carry revision **v0.3**. The modelling-to-implementation framework is in active dogfooding on a real software project.
+The extension is **0.4.0**. New models declare language version **0.1.0-alpha.2**. The reader also supports historical **0.1.0-alpha** models without an active Prompt input contract. The canonical specification documents have their own revisions. Versioned model handoff and independent qualification are covered by the implementation guides.
 
 The alpha covers modelling, validation, inspection and model-based implementation guidance. Executing agents and automatically generating an implementation are outside its scope. Sequence combined fragments, migration between language versions and automatic detection of conflicting policies remain open. See [known limitations](docs/en/limitations.md) for experimental mappings and validator coverage.
 
 The roadmap prioritises installation and onboarding, feedback from modelling and dogfooding, and stabilisation of validation and model compatibility. The [modelling procedure](sop/knowhere-modelling-workflow.md) and [implementation contract](sop/implementation-contract-v1.md) are available for early adopters.
+
+Build the bilingual documentation as a static site with Node.js 22.23.4 or newer and npm 9.6.5 or newer. From the repository root, run `cd website && npm ci && npm run build`. The output is in `website/dist/`.
 
 ## Documentation and feedback
 
@@ -54,7 +56,7 @@ The roadmap prioritises installation and onboarding, feedback from modelling and
 | --- | --- |
 | [Architecture](docs/en/architecture.md) | How the language, StarUML extension, CLI and handoff fit together |
 | [Specifications](specs/00-specification-generale-v0.3.md) and [metamodel](specs/10-metamodele-v0.3.md) | Language definition and modelling rules |
-| [User guide](docs/en/getting-started.md) and [AI User Manual](ai-manual/en/README.md) | Modelling and interpreting a saved project |
+| [User guide](docs/en/getting-started.md), [glossary](docs/en/glossary.md) and [AI User Manual](ai-manual/en/README.md) | Modelling and interpreting a saved project |
 | [Implementation procedure](sop/knowhere-implementation-workflow.md) | Preparing and qualifying an implementation against a model |
 | [Contributing](CONTRIBUTING.md) | Test changes and report bugs, modelling gaps or documentation issues |
 

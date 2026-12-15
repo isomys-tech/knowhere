@@ -2,7 +2,7 @@
 
 **English** · [Français](../fr/mdj-encoding.md)
 
-**Status:** alpha · **Applies to:** Knowhere language 0.1.0-alpha, StarUML extension `ppbarzin.knowhere` 0.3.0, StarUML 7
+**Status:** alpha · **Applies to:** Knowhere language 0.1.0-alpha.2 and 0.1.0-alpha, StarUML extension `ppbarzin.knowhere` 0.4.0, StarUML 7
 **Canonical semantics:** `/specs` (this chapter defines only how those semantics are encoded in a `.mdj`).
 
 This chapter tells an implementation AI how to recover Knowhere semantics from a StarUML project file deterministically. The meaning of each construct is defined in [static-semantics.md](static-semantics.md).
@@ -22,7 +22,7 @@ This chapter tells an implementation AI how to recover Knowhere semantics from a
 - The profile owns one `UMLStereotype` per Knowhere concept and relation. Each stereotype owns one `UMLExtension` whose `target` is a `UMLMetaClass` naming the UML metaclass the stereotype applies to.
 
 - **Language version** (`VR-001`): the `Knowhere` profile carries one Tag `{"name": "languageVersion", "kind": "string", "value": "<version>"}`.
-  - This value is the Knowhere language version the model conforms to, for example `0.1.0-alpha`. It is not the extension version and not the StarUML version.
+  - This value is the Knowhere language version the model conforms to, for example `0.1.0-alpha.2`. It is not the extension version and not the StarUML version.
   - When the Tag is absent or empty, the model is **unversioned** (it predates the alpha). An AI MUST report it, and MUST also report a version it does not know (`VR-V001`, `VR-V002`).
   - The version MUST NOT be inferred from the stereotypes, the file name or the tool.
 
@@ -67,6 +67,13 @@ This chapter tells an implementation AI how to recover Knowhere semantics from a
 
   Example: `text,reasoning,tool-calling`. An empty string means absent.
 - `Policy` rule text is the UML attribute `specification` of the `UMLConstraint`, not a Tag (PO-002, CO-003).
+
+### Prompt input contract (`PR-004`)
+
+- The optional `declaresInputs` Tag has `kind: "boolean"`. Use the native `checked` field. An omitted `checked` means false. Model elements with an absent or false marker have no Knowhere input contract.
+- When `checked` is true, read the directly owned `UMLAttribute` entries of `UMLArtifact.attributes` in order. Resolve each `type.$ref` to a `UMLPrimitiveType` named `String`, `Integer` or `Boolean`. `1`, `1..1` and implicit multiplicity mean required, while `0..1` means optional.
+- `mdj-inspect` returns the ordered `inputParameters` array with `id`, `name`, `type` (`string`, `integer`, `boolean`) and `required`. An explicit empty contract yields `[]`. An absent contract omits the key. Resolve contract validation errors before consumption. Views have no bearing on the contract.
+- An active contract requires `0.1.0-alpha.2` and a PR-004-capable consumer. The current reader reports `PR-V005` when the declared version cannot represent the contract. Older readers may omit the list and exit successfully despite `VR-V002`. For handoff, use a compatible revision of `mdj-inspect.js --qualify`, require `qualification.accepted: true` and examine the diagnostics.
 
 ## 5. Relations
 
